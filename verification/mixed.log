@@ -1,0 +1,10 @@
+best 1 abXaaa ('aa', 'aaa', 'ca', 'da') 9/11
+best 10 abXaaa ('aa', 'aab', 'ca', 'da') 10/13
+best 23 abXaaa ('aa', 'ca', 'cab', 'da') 16/21
+best 24 abXaaa ('aa', 'ca', 'cab', 'daa') 3/4
+best 39 abXaaa ('aa', 'ba', 'ca', 'da') 19/28
+best 40 abXaaa ('aa', 'ba', 'ca', 'daa') 2/3
+best 378 abXaac ('ba', 'baa', 'ca', 'da') 9/14
+best 4323 abXacd ('aa', 'ba', 'bc', 'da') 5/8
+best 4325 abXacd ('aa', 'baa', 'bc', 'da') 3/5
+screened groups 1437 tests 10003 minimum 3/5

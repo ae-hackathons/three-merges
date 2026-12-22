@@ -1,0 +1,12 @@
+abba 3542 2/3 (('ab', 'ba', 'XX'), ('aa', 'aab', 'aaba', 'bb'))
+abbc 10810 4/7 (('ab', 'bc', 'XX'), ('ba', 'babb', 'bb', 'ca'))
+aaab 6358 7/11 (('aa', 'ab', 'XY'), ('aa', 'aab', 'ba', 'ca'))
+aaba 6358 9/14 (('aa', 'ba', 'cb'), ('aac', 'aba', 'ac', 'ba'))
+abXX 7107 11/17 (('ab', 'XX', 'bc'), ('ba', 'baba', 'bc', 'bca'))
+abXa 6877 3/5 (('ab', 'Xa', 'bc'), ('aa', 'baa', 'bb', 'ca'))
+abXb 6716 3/5 (('ab', 'Xb', 'ca'), ('ba', 'bba', 'bc', 'bca'))
+abXc 6285 3/5 (('ab', 'Xc', 'ad'), ('ba', 'bca', 'ca', 'da'))
+aaXa 5062 9/14 (('aa', 'Xa', 'bb'), ('aa', 'aab', 'ba', 'baaab'))
+aaXb 7452 9/14 (('aa', 'Xb', 'ca'), ('aaba', 'ab', 'aba', 'ac'))
+aabX 7452 9/14 (('aa', 'bX', 'ac'), ('aa', 'aab', 'aaba', 'ca'))
+total 74019 minimum 4/7

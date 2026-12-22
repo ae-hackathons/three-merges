@@ -1,36 +1,25 @@
-# Three Merges — How a Tie Can Cost Five Tokens
-
-## One sentence
-
-We proved that after three rounds, greedy byte-pair encoding always saves at least 7/12 of the best possible token savings, and found a 27-character string that attains this limit.
+# Three Merges — How Ties Can Cost Seven Tokens in Four Rounds of BPE
 
 ## Description
 
-Can two tokenizers make the best available choice at every step and still end up five tokens apart? We found a 27-character string where one greedy run saves 7 tokens and another saves 12. Both follow the same rules. They only break ties differently.
+We proved the exact worst-case guarantees for greedy byte-pair encoding (BPE) after three and four merges. When pairs are scored by actual replacements, greedy always saves at least 7/12 of the best possible token savings after three rounds and 9/16 after four. Both limits are attainable.
 
-We proved that 7/12 is the exact worst-case guarantee for three rounds of byte-pair encoding when pairs are scored by actual replacements. Baliga, Xie and Byju had placed the answer between 13/27 and 7/12. Our proof closes that gap, even against a competing strategy that plans ahead and can skip individual replacements.
+The four-round result raises the previous general guarantee from 15/32 to 9/16. It covers inputs of any length, arbitrary tie choices and unrestricted reuse of new tokens. The competing strategy can plan ahead and even skip individual replacements.
 
-The key is to track the original gaps between letters. Most gaps can change on only one side after a merge. Counting the remaining exceptions together gives a bound that applies to strings of any length.
+We tracked the original gaps each merge removes. When two gaps touch, the later competing rule must repeat the same three letters in every copy. This prevents double counting when greedy reuses a new token.
 
-AI helped develop the proof and formalize it in Lean. A separate kernel replay checked 63 theorem declarations across eight modules. In the demo, switch between “Save 7” and “Save 12” or try your own text.
+Lean verifies the universal bounds and the sharp four-round example in the same gap model. A separate kernel replay accepted 529 theorem declarations across 110 modules. AI assisted the research, proof and formalization.
 
-The result concerns training-text compression over three merges. Some tokenizer trainers count overlapping occurrences, which is a different scoring rule.
+Try the demo to see two legal greedy runs save 9 or 16 tokens on the same 37 characters. The result measures compression of training text.
 
-## Entry details
+## Project links
 
-- Author — Tiago de Gaspari
-- Category — Other
-- Topics — Natural language processing, tokenization, approximation algorithms, Lean
-- Cover — [Widescreen PNG](media/banner.png)
-- Presentation materials — [Interactive demo](index.html), [slides](talk.pdf), [editable deck](talk.pptx), [speaker notes](TALK.md)
-- Evidence — [Paper](paper.pdf), [Lean source](lean-proof.zip), [kernel replay](verification/replay.txt), [assessment](REVIEW.md)
-- Extra images — [Square art](media/cover.png), [seven saved](media/demo.png), [twelve saved](media/optimal.png), [comparison](media/compare.png), [proof](media/proof.png), [Lean](media/lean.png)
+- [Interactive demo](https://ae-hackathons.github.io/three-merges/)
+- [GitHub](https://github.com/ae-hackathons/three-merges)
+- [Full paper](https://ae-hackathons.github.io/three-merges/paper.pdf)
+- [Slides](https://ae-hackathons.github.io/three-merges/talk.pdf) and [editable presentation](https://ae-hackathons.github.io/three-merges/talk.pptx)
+- [Exact theorem](https://github.com/ae-hackathons/three-merges/blob/main/FourMerges/Exact.lean) and [Lean archive](https://ae-hackathons.github.io/three-merges/lean-proof.zip)
+- [Kernel replay](https://ae-hackathons.github.io/three-merges/verification/replay.txt) and [research assessment](REVIEW.md)
+- [Cover](media/banner.png), [square art](media/cover.png), [comparison](media/compare.png), [nine saved](media/demo.png), [sixteen saved](media/optimal.png), [proof](media/proof.png), [Lean](media/lean.png)
 
-## Public links
-
-- [Repository](https://github.com/ae-hackathons/three-merges)
-- [Presentation and live demo](https://ae-hackathons.github.io/three-merges/)
-- [Slides](https://ae-hackathons.github.io/three-merges/talk.pdf) and [editable deck](https://ae-hackathons.github.io/three-merges/talk.pptx)
-- [Research paper](https://ae-hackathons.github.io/three-merges/paper.pdf)
-- [Lean source](https://ae-hackathons.github.io/three-merges/lean-proof.zip) and [verification](https://ae-hackathons.github.io/three-merges/verification/replay.txt)
-- [Cover](https://ae-hackathons.github.io/three-merges/media/banner.png)
+Tiago de Gaspari · Other · Natural language processing, approximation algorithms, formal verification

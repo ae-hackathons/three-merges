@@ -1,5 +1,5 @@
-name = "ThreeMerges"
-defaultTargets = ["ThreeMerges"]
+name = "FourMerges"
+defaultTargets = ["FourMerges"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -13,3 +13,6 @@ rev = "v4.35.0"
 
 [[lean_lib]]
 name = "ThreeMerges"
+
+[[lean_lib]]
+name = "FourMerges"

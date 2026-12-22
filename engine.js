@@ -1,6 +1,7 @@
 'use strict'
 const example = 'bxxabxxaxaba1bababxbx3xa4ba'
-const plans = {seven:['ab','xx','ba'], twelve:['ba','bx','xa']}
+const four = 'abca0acba1abbaab2accaac3baabba4caacca'
+const plans = {nine:['aa','bb','cc','ab'], sixteen:['ab','ac','ba','ca'],seven:['ab','xx','ba'], twelve:['ba','bx','xa']}
 function options(tokens) {
   const seen=new Map()
   for(let i=0;i+1<tokens.length;i++){
@@ -20,9 +21,9 @@ function apply(tokens,op,names){
   }
   return {out,fresh}
 }
-function play(word,choices=[],guide=[]){
+function play(word,choices=[],guide=[],budget=guide.length||3){
   let text=Array.from(word),trace=[],names=new Map(text.map(t=>[t,t]))
-  for(let j=0;j<3&&text.length>1;j++){
+  for(let j=0;j<budget&&text.length>1;j++){
     const opts=options(text), best=opts[0].indices.length
     const ties=opts.filter(o=>o.indices.length===best)
     const op=ties.find(o=>o.id===choices[j])||ties.find(o=>o.left+o.right===guide[j])||ties[0]
@@ -31,7 +32,9 @@ function play(word,choices=[],guide=[]){
     trace.push({text,op,ties,best,out,fresh})
     text=out
   }
-  const [a=0,b=0,c=0]=trace.map(t=>t.best)
-  return {trace,names,a,b,c,total:a+b+c,cap:Math.min(3*a,a+2*Math.min(2*b,b+2*c))}
+  const [a=0,b=0,c=0,d=0]=trace.map(t=>t.best)
+  const total=a+b+c+d
+  const cap=budget===4?Math.min(4*a,Math.floor(16*total/9)):Math.min(3*a,a+2*Math.min(2*b,b+2*c))
+  return {trace,names,a,b,c,d,total,cap}
 }
-if(typeof module!=='undefined')module.exports={example,plans,play,options}
+if(typeof module!=='undefined')module.exports={four,example,plans,play,options}

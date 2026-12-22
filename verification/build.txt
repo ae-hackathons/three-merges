@@ -1,0 +1,547 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+⚠ [700/810] Built ThreeMerges.Core (4.8s)
+warning: ThreeMerges/Core.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ThreeMerges/Core.lean: imports `Mathlib.Data.Finset.Image` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ThreeMerges/Core.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ThreeMerges/Core.lean: imports `Mathlib.Tactic.Push` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [701/810] Built ThreeMerges.First (1.5s)
+✔ [702/810] Built ThreeMerges.Charge (1.6s)
+✔ [703/810] Built ThreeMerges.Rounds (1.6s)
+✔ [704/810] Built ThreeMerges.Bound (1.6s)
+✔ [705/810] Built ThreeMerges.Model (1.6s)
+✔ [706/810] Built ThreeMerges.Witness (2.1s)
+✔ [707/810] Built FourMerges.Framework (2.8s)
+✔ [708/810] Built ThreeMerges (1.4s)
+✔ [709/810] Built FourMerges.Stack (1.6s)
+✔ [710/810] Built FourMerges.Groups (2.2s)
+✔ [711/810] Built FourMerges.Cross (1.0s)
+✔ [712/810] Built FourMerges.Upgrade (5.5s)
+✔ [713/810] Built FourMerges.General (7.5s)
+✔ [714/810] Built FourMerges.Repeat (2.1s)
+✔ [715/810] Built FourMerges.Costs (3.2s)
+✔ [716/810] Built FourMerges.Half (2.1s)
+✔ [717/810] Built FourMerges.Model (1.4s)
+✔ [718/810] Built FourMerges.Strong (1.4s)
+✔ [719/810] Built FourMerges.Four (3.1s)
+✔ [720/810] Built FourMerges.Side (5.2s)
+✔ [721/810] Built FourMerges.Collision (1.6s)
+✔ [722/810] Built FourMerges.Supply (1.7s)
+✔ [723/810] Built FourMerges.Shared (2.5s)
+✔ [724/810] Built FourMerges.Runs (1.9s)
+✔ [725/810] Built FourMerges.Reflect (1.0s)
+✔ [726/810] Built FourMerges.Unpaid (2.4s)
+✔ [727/810] Built FourMerges.Reverse (2.6s)
+✔ [728/810] Built FourMerges.Double (1.0s)
+✔ [729/810] Built FourMerges.Boxes (1.8s)
+✔ [730/810] Built FourMerges.Touch (4.4s)
+✔ [731/810] Built FourMerges.Corners (26s)
+✔ [732/810] Built FourMerges.Edges (1.8s)
+✔ [733/810] Built FourMerges.Budget (5.1s)
+✔ [734/810] Built FourMerges.TurnCosts (2.9s)
+✔ [735/810] Built FourMerges.Turn (1.7s)
+✔ [736/810] Built FourMerges.Chain (6.6s)
+✔ [737/810] Built FourMerges.Link (2.3s)
+✔ [738/810] Built FourMerges.Join (1.8s)
+✔ [739/810] Built FourMerges.ChainCosts (34s)
+✔ [740/810] Built FourMerges.ChainSort (33s)
+✔ [741/810] Built FourMerges.ChainBound (2.0s)
+✔ [742/810] Built FourMerges.Reduction (3.3s)
+✔ [743/810] Built FourMerges.Priority (1.7s)
+✔ [744/810] Built FourMerges.Match (1.7s)
+✔ [745/810] Built FourMerges.LastLetter (2.7s)
+✔ [746/810] Built FourMerges.LeftRun (2.9s)
+✔ [747/810] Built FourMerges.RightRun (2.0s)
+✔ [748/810] Built FourMerges.Short (1.9s)
+✔ [749/810] Built FourMerges.Switch (2.8s)
+✔ [750/810] Built FourMerges.Narrow (5.3s)
+✔ [751/810] Built FourMerges.BothRuns (2.4s)
+✔ [752/810] Built FourMerges.Original (1.6s)
+✔ [753/810] Built FourMerges.Unused (1.5s)
+✔ [754/810] Built FourMerges.Stock (1.9s)
+✔ [755/810] Built FourMerges.StockCost (1.9s)
+✔ [756/810] Built FourMerges.Mixed (3.4s)
+✔ [757/810] Built FourMerges.Shield (1.5s)
+✔ [758/810] Built FourMerges.Room (1.5s)
+✔ [759/810] Built FourMerges.Joint (1.8s)
+✔ [760/810] Built FourMerges.Prefix (1.6s)
+✔ [761/810] Built FourMerges.RowCost (1.5s)
+✔ [762/810] Built FourMerges.Slots (3.0s)
+✔ [763/810] Built FourMerges.EdgesLeft (11s)
+✔ [764/810] Built FourMerges.Universal (1.5s)
+✔ [765/810] Built FourMerges.Contest (1.6s)
+✔ [766/810] Built FourMerges.Different (1.7s)
+✔ [767/810] Built FourMerges.Column (1.8s)
+✔ [768/810] Built FourMerges.Neighbor (1.9s)
+✔ [769/810] Built FourMerges.Spend (1.6s)
+✔ [770/810] Built FourMerges.RightColumn (1.8s)
+✔ [771/810] Built FourMerges.TailSmall (2.3s)
+✔ [772/810] Built FourMerges.TailCount (1.8s)
+✔ [773/810] Built FourMerges.Lead (1.5s)
+✔ [774/810] Built FourMerges.Triple (1.7s)
+✔ [775/810] Built FourMerges.TriplesBound (1.6s)
+✔ [776/810] Built FourMerges.SelfSlots (1.6s)
+✔ [777/810] Built FourMerges.SelfBound (1.4s)
+✔ [778/810] Built FourMerges.Extension (2.1s)
+✔ [779/810] Built FourMerges.ExternalSide (4.2s)
+✔ [780/810] Built FourMerges.ExternalCount (5.6s)
+✔ [781/810] Built FourMerges.ExternalSort (3.2s)
+✔ [782/810] Built FourMerges.ExternalPay (1.6s)
+✔ [783/810] Built FourMerges.BackPay (1.5s)
+✔ [784/810] Built FourMerges.LoopCost (2.7s)
+✔ [785/810] Built FourMerges.ExternalLow (1.7s)
+✔ [786/810] Built FourMerges.ExternalHigh (1.8s)
+✔ [787/810] Built FourMerges.Patterns (1.4s)
+✔ [788/810] Built FourMerges.SelfColumn (2.1s)
+✔ [789/810] Built FourMerges.SelfPay (1.8s)
+✔ [790/810] Built FourMerges.SelfPair (2.3s)
+✔ [791/810] Built FourMerges.SelfTall (1.7s)
+✔ [792/810] Built FourMerges.SelfExtension (5.4s)
+✔ [793/810] Built FourMerges.Front (1.8s)
+✔ [794/810] Built FourMerges.FrontFees (1.7s)
+✔ [795/810] Built FourMerges.FrontPair (1.6s)
+✔ [796/810] Built FourMerges.FrontThird (2.1s)
+✔ [797/810] Built FourMerges.FrontAll (2.0s)
+✔ [798/810] Built FourMerges.LastPattern (1.4s)
+✔ [799/810] Built FourMerges.LastKinds (4.2s)
+✔ [800/810] Built FourMerges.LastFree (1.6s)
+✔ [801/810] Built FourMerges.LastShared (1.6s)
+✔ [802/810] Built FourMerges.LastNormal (1.6s)
+✔ [803/810] Built FourMerges.LastCharge (1.5s)
+✔ [804/810] Built FourMerges.LastBack (3.9s)
+✔ [805/810] Built FourMerges.LastBoth (2.4s)
+✔ [806/810] Built FourMerges.Optimal (1.5s)
+✔ [807/810] Built FourMerges.Certificate (4.6s)
+✔ [808/810] Built FourMerges.Exact (1.4s)
+✔ [809/810] Built FourMerges (1.3s)
+Build completed successfully (810 jobs).
+structure BPE.Four.Trace (n : ℕ) (s : ℕ → ℕ) (G H J K : BPE.Cuts) (x y z p q Z u v W' i j : ℕ) (w t : BPE.Row) : Prop
+number of parameters: 19
+fields:
+  BPE.Four.Trace.first : BPE.Choice (BPE.input n s) G x y
+  BPE.Four.Trace.scan : ∀ k < n, s k = x → s (k + 1) = y → k ∈ G ∨ 0 < k ∧ k - 1 ∈ G
+  BPE.Four.Trace.fresh : ∀ k ≤ n, s k ≠ z
+  BPE.Four.Trace.fx : x ≠ z
+  BPE.Four.Trace.fy : y ≠ z
+  BPE.Four.Trace.fresh2 : ∀ k ≤ n, s k ≠ Z
+  BPE.Four.Trace.diff : z ≠ Z
+  BPE.Four.Trace.second : BPE.Rewrite (BPE.after n s G z) w H p q Z
+  BPE.Four.Trace.third : BPE.Rewrite w t J u v W'
+  BPE.Four.Trace.fourth : BPE.Choice t K i j
+constructor:
+  BPE.Four.Trace.mk {n : ℕ} {s : ℕ → ℕ} {G H J K : BPE.Cuts} {x y z p q Z u v W' i j : ℕ} {w t : BPE.Row}
+    (first : BPE.Choice (BPE.input n s) G x y) (scan : ∀ k < n, s k = x → s (k + 1) = y → k ∈ G ∨ 0 < k ∧ k - 1 ∈ G)
+    (fresh : ∀ k ≤ n, s k ≠ z) (fx : x ≠ z) (fy : y ≠ z) (fresh2 : ∀ k ≤ n, s k ≠ Z) (diff : z ≠ Z)
+    (second : BPE.Rewrite (BPE.after n s G z) w H p q Z) (third : BPE.Rewrite w t J u v W')
+    (fourth : BPE.Choice t K i j) : BPE.Four.Trace n s G H J K x y z p q Z u v W' i j w t
+structure BPE.Tile (n : ℕ) (s : ℕ → ℕ) (P A : BPE.Cuts) : Prop
+number of parameters: 4
+fields:
+  BPE.Tile.live : ∀ i ∈ A, i < n ∧ i ∉ P
+  BPE.Tile.spelling : ∃ l r u v,
+      (∀ i ∈ A,
+          l ≤ i ∧
+            i + r < n ∧
+              (∀ d ≤ l, s (i - d) = u d) ∧
+                (∀ d ≤ r, s (i + 1 + d) = v d) ∧
+                  (∀ (d : ℕ), 0 < d → d ≤ l → i - d ∈ P) ∧
+                    (∀ (d : ℕ), 0 < d → d ≤ r → i + d ∈ P) ∧ (l < i → i - l - 1 ∉ P) ∧ i + r + 1 ∉ P) ∧
+        ∀ i ∈ A, ∀ j ∈ A, i < j → i + 1 + r < j - l
+constructor:
+  BPE.Tile.mk {n : ℕ} {s : ℕ → ℕ} {P A : BPE.Cuts} (live : ∀ i ∈ A, i < n ∧ i ∉ P)
+    (spelling :
+      ∃ l r u v,
+        (∀ i ∈ A,
+            l ≤ i ∧
+              i + r < n ∧
+                (∀ d ≤ l, s (i - d) = u d) ∧
+                  (∀ d ≤ r, s (i + 1 + d) = v d) ∧
+                    (∀ (d : ℕ), 0 < d → d ≤ l → i - d ∈ P) ∧
+                      (∀ (d : ℕ), 0 < d → d ≤ r → i + d ∈ P) ∧ (l < i → i - l - 1 ∉ P) ∧ i + r + 1 ∉ P) ∧
+          ∀ i ∈ A, ∀ j ∈ A, i < j → i + 1 + r < j - l) :
+    BPE.Tile n s P A
+BPE.Four.greedy_four {n x y z p q Z u v W' i j : ℕ} {s : ℕ → ℕ} {A B C F G H J K : BPE.Cuts} {w t : BPE.Row}
+  (r : BPE.Four.Trace n s G H J K x y z p q Z u v W' i j w t) (t1 : BPE.Tile n s ∅ A) (t2 : BPE.Tile n s A B)
+  (t3 : BPE.Tile n s (A ∪ B) C) (t4 : BPE.Tile n s (A ∪ B ∪ C) F) :
+  Finset.card A + Finset.card B + Finset.card C + Finset.card F ≤
+    2 * (Finset.card G + Finset.card H + Finset.card J + Finset.card K)
+BPE.Four.disjoint_four {A B C F G H J K : BPE.Cuts} {n x y z p q Z u v o i j : ℕ} {s : ℕ → ℕ} {t w : BPE.Row}
+  (r : BPE.Four.Trace n s G H J K x y z p q Z u v o i j w t) (lp : BPE.Four.Away x y z p) (lq : BPE.Four.Away x y z q)
+  (fx : x ≠ Z) (fy : y ≠ Z) (fp : p ≠ Z) (t1 : BPE.Tile n s ∅ A) (t2 : BPE.Tile n s A B) (t3 : BPE.Tile n s (A ∪ B) C)
+  (t4 : BPE.Tile n s (A ∪ B ∪ C) F) :
+  9 * (Finset.card A + Finset.card B + Finset.card C + Finset.card F) ≤
+    16 * (Finset.card G + Finset.card H + Finset.card J + Finset.card K)
+BPE.Four.sharp_example :
+  BPE.Four.sample4.length = 37 ∧
+    BPE.Example.run BPE.Four.sample4 [('a', 'a', 'X'), ('b', 'b', 'Y'), ('c', 'c', 'Z'), ('a', 'b', 'Q')] =
+        [(4, 4, true), (2, 2, true), (2, 2, true), (1, 1, true)] ∧
+      BPE.Example.run BPE.Four.sample4 [('a', 'b', 'X'), ('a', 'c', 'Y'), ('b', 'a', 'Z'), ('c', 'a', 'Q')] =
+        [(4, 4, true), (4, 4, true), (4, 4, true), (4, 4, true)]
+'BPE.Four.greedy_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BPE.Four.disjoint_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BPE.Four.sharp_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BPE.Four.sample_separated' does not depend on any axioms
+BPE.Four.mixed_example :
+  BPE.Four.mixed.length = 36 ∧
+    BPE.Example.run BPE.Four.mixed [('a', 'b', 'X'), ('a', 'c', 'Y'), ('d', 'e', 'Z'), ('b', 'd', 'Q')] =
+        [(4, 4, true), (2, 2, true), (2, 2, true), (1, 1, true)] ∧
+      BPE.Example.run BPE.Four.mixed [('a', 'b', 'X'), ('d', 'e', 'Y'), ('a', 'c', 'Z'), ('b', 'd', 'Q')] =
+          [(4, 4, true), (2, 2, true), (2, 2, true), (1, 1, true)] ∧
+        BPE.Example.run BPE.Four.mixed [('b', 'a', 'X'), ('b', 'd', 'Y'), ('c', 'a', 'Z'), ('e', 'a', 'Q')] =
+          [(4, 4, true), (4, 4, true), (4, 4, true), (4, 4, true)]
+'BPE.Four.mixed_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+BPE.Four.shared_left_four {A B C F G H J K : BPE.Cuts} {n x y z q Z u v o i j : ℕ} {s : ℕ → ℕ} {w t : BPE.Row}
+  (tr : BPE.Four.Trace n s G H J K x y z x q Z u v o i j w t) (ne : x ≠ y) (ext : BPE.Four.Away x y z q) (xf : x ≠ Z)
+  (t1 : BPE.Tile n s ∅ A) (t2 : BPE.Tile n s A B) (t3 : BPE.Tile n s (A ∪ B) C) (t4 : BPE.Tile n s (A ∪ B ∪ C) F) :
+  9 * (Finset.card A + Finset.card B + Finset.card C + Finset.card F) ≤
+    16 * (Finset.card G + Finset.card H + Finset.card J + Finset.card K)
+'BPE.Four.shared_left_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+BPE.Four.shared_right_four {A B C F G H J K : BPE.Cuts} {n x y z q Z u v o i j : ℕ} {s : ℕ → ℕ} {w t : BPE.Row}
+  (tr : BPE.Four.Trace n s G H J K x y z q y Z u v o i j w t) (ne : x ≠ y) (ext : BPE.Four.Away x y z q) (yf : y ≠ Z)
+  (t1 : BPE.Tile n s ∅ A) (t2 : BPE.Tile n s A B) (t3 : BPE.Tile n s (A ∪ B) C) (t4 : BPE.Tile n s (A ∪ B ∪ C) F) :
+  9 * (Finset.card A + Finset.card B + Finset.card C + Finset.card F) ≤
+    16 * (Finset.card G + Finset.card H + Finset.card J + Finset.card K)
+'BPE.Four.shared_right_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+BPE.Four.double_left_four {A B C F G H J K : BPE.Cuts} {n x y z Z u v o i j : ℕ} {s : ℕ → ℕ} {w t : BPE.Row}
+  (tr : BPE.Four.Trace n s G H J K x y z x x Z u v o i j w t) (ne : x ≠ y) (yf : y ≠ Z) (xf : x ≠ Z)
+  (t1 : BPE.Tile n s ∅ A) (t2 : BPE.Tile n s A B) (t3 : BPE.Tile n s (A ∪ B) C) (t4 : BPE.Tile n s (A ∪ B ∪ C) F) :
+  9 * (Finset.card A + Finset.card B + Finset.card C + Finset.card F) ≤
+    16 * (Finset.card G + Finset.card H + Finset.card J + Finset.card K)
+'BPE.Four.double_left_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+BPE.Four.double_right_four {A B C F G H J K : BPE.Cuts} {n x y z Z u v o i j : ℕ} {s : ℕ → ℕ} {w t : BPE.Row}
+  (tr : BPE.Four.Trace n s G H J K x y z y y Z u v o i j w t) (ne : x ≠ y) (xf : x ≠ Z) (yf : y ≠ Z)
+  (t1 : BPE.Tile n s ∅ A) (t2 : BPE.Tile n s A B) (t3 : BPE.Tile n s (A ∪ B) C) (t4 : BPE.Tile n s (A ∪ B ∪ C) F) :
+  9 * (Finset.card A + Finset.card B + Finset.card C + Finset.card F) ≤
+    16 * (Finset.card G + Finset.card H + Finset.card J + Finset.card K)
+'BPE.Four.double_right_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+BPE.Four.reverse_pair_four {A B C F G H J K : BPE.Cuts} {n x y z Z u v o i j : ℕ} {s : ℕ → ℕ} {w t : BPE.Row}
+  (tr : BPE.Four.Trace n s G H J K x y z y x Z u v o i j w t) (ne : x ≠ y) (xf : x ≠ Z) (yf : y ≠ Z)
+  (t1 : BPE.Tile n s ∅ A) (t2 : BPE.Tile n s A B) (t3 : BPE.Tile n s (A ∪ B) C) (t4 : BPE.Tile n s (A ∪ B ∪ C) F) :
+  9 * (Finset.card A + Finset.card B + Finset.card C + Finset.card F) ≤
+    16 * (Finset.card G + Finset.card H + Finset.card J + Finset.card K)
+'BPE.Four.reverse_pair_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+BPE.Four.chain_left_four {A B C F G H J K : BPE.Cuts} {n x y z q Z u v o i j : ℕ} {s : ℕ → ℕ} {w t : BPE.Row}
+  (tr : BPE.Four.Trace n s G H J K x y z y q Z u v o i j w t) (ne : x ≠ y) (ext : BPE.Four.Away x y z q) (xf : x ≠ Z)
+  (yf : y ≠ Z) (qf : q ≠ Z) (t1 : BPE.Tile n s ∅ A) (t2 : BPE.Tile n s A B) (t3 : BPE.Tile n s (A ∪ B) C)
+  (t4 : BPE.Tile n s (A ∪ B ∪ C) F) :
+  9 * (Finset.card A + Finset.card B + Finset.card C + Finset.card F) ≤
+    16 * (Finset.card G + Finset.card H + Finset.card J + Finset.card K)
+'BPE.Four.chain_left_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+BPE.Four.chain_right_four {A B C F G H J K : BPE.Cuts} {n x y z q Z u v o i j : ℕ} {s : ℕ → ℕ} {w t : BPE.Row}
+  (tr : BPE.Four.Trace n s G H J K x y z q x Z u v o i j w t) (ne : x ≠ y) (ext : BPE.Four.Away x y z q) (xf : x ≠ Z)
+  (yf : y ≠ Z) (qf : q ≠ Z) (t1 : BPE.Tile n s ∅ A) (t2 : BPE.Tile n s A B) (t3 : BPE.Tile n s (A ∪ B) C)
+  (t4 : BPE.Tile n s (A ∪ B ∪ C) F) :
+  9 * (Finset.card A + Finset.card B + Finset.card C + Finset.card F) ≤
+    16 * (Finset.card G + Finset.card H + Finset.card J + Finset.card K)
+'BPE.Four.chain_right_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+BPE.Four.counterexample_shape {A B C F G H J K : BPE.Cuts} {n x y z q Z u v o i j : ℕ} {s : ℕ → ℕ} {w t : BPE.Row}
+  {p : ℕ} (tr : BPE.Four.Trace n s G H J K x y z p q Z u v o i j w t) (t1 : BPE.Tile n s ∅ A) (t2 : BPE.Tile n s A B)
+  (t3 : BPE.Tile n s (A ∪ B) C) (t4 : BPE.Tile n s (A ∪ B ∪ C) F)
+  (fail :
+    16 * (Finset.card G + Finset.card H + Finset.card J + Finset.card K) <
+      9 * (Finset.card A + Finset.card B + Finset.card C + Finset.card F)) :
+  p = z ∨ q = z ∨ x = y ∧ (p = x ∨ q = x) ∧ p ≠ q
+'BPE.Four.counterexample_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+BPE.Four.distinct_first_four {A B C F G H J K : BPE.Cuts} {n x y z q Z u v o i j : ℕ} {s : ℕ → ℕ} {w t : BPE.Row}
+  {p : ℕ} (tr : BPE.Four.Trace n s G H J K x y z p q Z u v o i j w t) (ne : x ≠ y) (lp : p ≠ z) (rq : q ≠ z)
+  (t1 : BPE.Tile n s ∅ A) (t2 : BPE.Tile n s A B) (t3 : BPE.Tile n s (A ∪ B) C) (t4 : BPE.Tile n s (A ∪ B ∪ C) F) :
+  9 * (Finset.card A + Finset.card B + Finset.card C + Finset.card F) ≤
+    16 * (Finset.card G + Finset.card H + Finset.card J + Finset.card K)
+'BPE.Four.distinct_first_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+BPE.Four.self_then_left {A B C F G H J K : BPE.Cuts} {n x z q Z u v o i j : ℕ} {s : ℕ → ℕ} {w t : BPE.Row}
+  (tr : BPE.Four.Trace n s G H J K x x z x q Z u v o i j w t) (ext : BPE.Four.Away x x z q) (xf : x ≠ Z) (qf : q ≠ Z)
+  (t1 : BPE.Tile n s ∅ A) (t2 : BPE.Tile n s A B) (t3 : BPE.Tile n s (A ∪ B) C) (t4 : BPE.Tile n s (A ∪ B ∪ C) F) :
+  9 * (Finset.card A + Finset.card B + Finset.card C + Finset.card F) ≤
+    16 * (Finset.card G + Finset.card H + Finset.card J + Finset.card K)
+'BPE.Four.self_then_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+BPE.Four.self_then_right {A B C F G H J K : BPE.Cuts} {n x z q Z u v o i j : ℕ} {s : ℕ → ℕ} {w t : BPE.Row}
+  (tr : BPE.Four.Trace n s G H J K x x z q x Z u v o i j w t) (ext : BPE.Four.Away x x z q) (xf : x ≠ Z)
+  (t1 : BPE.Tile n s ∅ A) (t2 : BPE.Tile n s A B) (t3 : BPE.Tile n s (A ∪ B) C) (t4 : BPE.Tile n s (A ∪ B ∪ C) F) :
+  9 * (Finset.card A + Finset.card B + Finset.card C + Finset.card F) ≤
+    16 * (Finset.card G + Finset.card H + Finset.card J + Finset.card K)
+'BPE.Four.self_then_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+BPE.Four.original_four {A B C F G H J K : BPE.Cuts} {n x y z q Z u v o i j : ℕ} {s : ℕ → ℕ} {w t : BPE.Row} {p : ℕ}
+  (tr : BPE.Four.Trace n s G H J K x y z p q Z u v o i j w t) (lp : p ≠ z) (rq : q ≠ z) (t1 : BPE.Tile n s ∅ A)
+  (t2 : BPE.Tile n s A B) (t3 : BPE.Tile n s (A ∪ B) C) (t4 : BPE.Tile n s (A ∪ B ∪ C) F) :
+  9 * (Finset.card A + Finset.card B + Finset.card C + Finset.card F) ≤
+    16 * (Finset.card G + Finset.card H + Finset.card J + Finset.card K)
+'BPE.Four.original_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+BPE.Four.doubled_four {A B C F G H J K : BPE.Cuts} {n x y z Z u v o i j : ℕ} {s : ℕ → ℕ} {w t : BPE.Row}
+  (tr : BPE.Four.Trace n s G H J K x y z z z Z u v o i j w t) (t1 : BPE.Tile n s ∅ A) (t2 : BPE.Tile n s A B)
+  (t3 : BPE.Tile n s (A ∪ B) C) (t4 : BPE.Tile n s (A ∪ B ∪ C) F) :
+  9 * (Finset.card A + Finset.card B + Finset.card C + Finset.card F) ≤
+    16 * (Finset.card G + Finset.card H + Finset.card J + Finset.card K)
+'BPE.Four.doubled_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+BPE.Four.one_new_required {A B C F G H J K : BPE.Cuts} {n x y z q Z u v o i j : ℕ} {s : ℕ → ℕ} {w t : BPE.Row} {p : ℕ}
+  (path : BPE.Four.Trace n s G H J K x y z p q Z u v o i j w t) (t1 : BPE.Tile n s ∅ A) (t2 : BPE.Tile n s A B)
+  (t3 : BPE.Tile n s (A ∪ B) C) (t4 : BPE.Tile n s (A ∪ B ∪ C) F)
+  (fail :
+    16 * (Finset.card G + Finset.card H + Finset.card J + Finset.card K) <
+      9 * (Finset.card A + Finset.card B + Finset.card C + Finset.card F)) :
+  p = z ∧ q ≠ z ∨ q = z ∧ p ≠ z
+'BPE.Four.one_new_required' depends on axioms: [propext, Classical.choice, Quot.sound]
+BPE.Four.mixed_obstruction {A B C F G H J K : BPE.Cuts} {n x y z q Z u v o i j : ℕ} {s : ℕ → ℕ} {w t : BPE.Row} {p : ℕ}
+  (tr : BPE.Four.Trace n s G H J K x y z p q Z u v o i j w t) (t1 : BPE.Tile n s ∅ A) (t2 : BPE.Tile n s A B)
+  (t3 : BPE.Tile n s (A ∪ B) C) (t4 : BPE.Tile n s (A ∪ B ∪ C) F)
+  (fail :
+    16 * (Finset.card G + Finset.card H + Finset.card J + Finset.card K) <
+      9 * (Finset.card A + Finset.card B + Finset.card C + Finset.card F)) :
+  (p = z ∧ q ≠ z ∨ q = z ∧ p ≠ z ∧ (x ≠ y ∨ p ≠ x)) ∧
+    ∀ (S : BPE.Cuts), S = A ∨ S = B ∨ S = C ∨ S = F → BPE.Four.Obstacle n s x y z p q (Finset.card J) (Finset.card K) S
+'BPE.Four.mixed_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+BPE.Four.pair_obstruction {A B C F G H J K : BPE.Cuts} {n x y z p q Z u v o i j : ℕ} {s : ℕ → ℕ} {w t : BPE.Row}
+  (tr : BPE.Four.Trace n s G H J K x y z p q Z u v o i j w t) (t1 : BPE.Tile n s ∅ A) (t2 : BPE.Tile n s A B)
+  (t3 : BPE.Tile n s (A ∪ B) C) (t4 : BPE.Tile n s (A ∪ B ∪ C) F)
+  (fail :
+    16 * (Finset.card G + Finset.card H + Finset.card J + Finset.card K) <
+      9 * (Finset.card A + Finset.card B + Finset.card C + Finset.card F)) :
+  have L := 2 * BPE.D (Finset.card J) (Finset.card K);
+  L < Finset.card A + Finset.card B ∧
+    L < Finset.card A + Finset.card C ∧
+      L < Finset.card A + Finset.card F ∧
+        L < Finset.card B + Finset.card C ∧ L < Finset.card B + Finset.card F ∧ L < Finset.card C + Finset.card F
+'BPE.Four.pair_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+BPE.Four.mixed_prefix {A B C F G H J K : BPE.Cuts} {n x y z q Z u v o i j : ℕ} {s : ℕ → ℕ} {w t : BPE.Row} {p : ℕ}
+  (tr : BPE.Four.Trace n s G H J K x y z p q Z u v o i j w t) (mixed : p = z ∧ q ≠ z ∨ q = z ∧ p ≠ z)
+  (t1 : BPE.Tile n s ∅ A) (t2 : BPE.Tile n s A B) (t3 : BPE.Tile n s (A ∪ B) C) (t4 : BPE.Tile n s (A ∪ B ∪ C) F) :
+  Finset.card A + Finset.card B + Finset.card C + Finset.card F ≤ 2 * (Finset.card G + Finset.card H + Finset.card J)
+'BPE.Four.mixed_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+BPE.Four.fourth_share {A B C F G H J K : BPE.Cuts} {n x y z q Z u v o i j : ℕ} {s : ℕ → ℕ} {w t : BPE.Row} {p : ℕ}
+  (tr : BPE.Four.Trace n s G H J K x y z p q Z u v o i j w t)
+  (share : Finset.card G + Finset.card H + Finset.card J ≤ 8 * Finset.card K) (t1 : BPE.Tile n s ∅ A)
+  (t2 : BPE.Tile n s A B) (t3 : BPE.Tile n s (A ∪ B) C) (t4 : BPE.Tile n s (A ∪ B ∪ C) F) :
+  9 * (Finset.card A + Finset.card B + Finset.card C + Finset.card F) ≤
+    16 * (Finset.card G + Finset.card H + Finset.card J + Finset.card K)
+'BPE.Four.fourth_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+BPE.Four.residual_bound {A B C F G H J K : BPE.Cuts} {n x y z q Z u v o i j : ℕ} {s : ℕ → ℕ} {w t : BPE.Row} {p : ℕ}
+  (tr : BPE.Four.Trace n s G H J K x y z p q Z u v o i j w t) (mixed : p = z ∧ q ≠ z ∨ q = z ∧ p ≠ z)
+  (t1 : BPE.Tile n s ∅ A) (t2 : BPE.Tile n s A B) (t3 : BPE.Tile n s (A ∪ B) C) (t4 : BPE.Tile n s (A ∪ B ∪ C) F) :
+  Finset.card A + Finset.card B + Finset.card C + Finset.card F ≤
+    Finset.card G + Finset.card H + Finset.card J + 34 * Finset.card K
+'BPE.Four.residual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+BPE.Four.unrestricted_four {A B C F G H J K : BPE.Cuts} {n x y z q Z u v o i j : ℕ} {s : ℕ → ℕ} {w t : BPE.Row} {p : ℕ}
+  (tr : BPE.Four.Trace n s G H J K x y z p q Z u v o i j w t) (t1 : BPE.Tile n s ∅ A) (t2 : BPE.Tile n s A B)
+  (t3 : BPE.Tile n s (A ∪ B) C) (t4 : BPE.Tile n s (A ∪ B ∪ C) F) :
+  35 * (Finset.card A + Finset.card B + Finset.card C + Finset.card F) ≤
+    68 * (Finset.card G + Finset.card H + Finset.card J + Finset.card K)
+'BPE.Four.unrestricted_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+def BPE.Four.RepeatedAdjacent : ℕ → ℕ → ℕ → ℕ → ℕ → Prop :=
+fun x y z p q => x ≠ y ∧ (p = z ∧ q = y ∨ q = z ∧ p = x) ∨ x = y ∧ (p = z ∧ q ≠ x ∧ q ≠ z ∨ q = z ∧ p ≠ x ∧ p ≠ z)
+BPE.Four.zigzag {A B C F G H J K : BPE.Cuts} {n x y z Z u v o i j : ℕ} {s : ℕ → ℕ} {w t : BPE.Row}
+  (tr : BPE.Four.Trace n s G H J K x y z z x Z u v o i j w t) (ne : x ≠ y) (t1 : BPE.Tile n s ∅ A)
+  (t2 : BPE.Tile n s A B) (t3 : BPE.Tile n s (A ∪ B) C) (t4 : BPE.Tile n s (A ∪ B ∪ C) F) :
+  9 * (Finset.card A + Finset.card B + Finset.card C + Finset.card F) ≤
+    16 * (Finset.card G + Finset.card H + Finset.card J + Finset.card K)
+'BPE.Four.zigzag' depends on axioms: [propext, Classical.choice, Quot.sound]
+BPE.Four.zigzagMirror {A B C F G H J K : BPE.Cuts} {n x y z Z u v o i j : ℕ} {s : ℕ → ℕ} {w t : BPE.Row}
+  (tr : BPE.Four.Trace n s G H J K x y z y z Z u v o i j w t) (ne : x ≠ y) (t1 : BPE.Tile n s ∅ A)
+  (t2 : BPE.Tile n s A B) (t3 : BPE.Tile n s (A ∪ B) C) (t4 : BPE.Tile n s (A ∪ B ∪ C) F) :
+  9 * (Finset.card A + Finset.card B + Finset.card C + Finset.card F) ≤
+    16 * (Finset.card G + Finset.card H + Finset.card J + Finset.card K)
+'BPE.Four.zigzagMirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+BPE.Four.triple_self {A B C F G H J K : BPE.Cuts} {n x z Z u v o i j : ℕ} {s : ℕ → ℕ} {w t : BPE.Row}
+  (tr : BPE.Four.Trace n s G H J K x x z z x Z u v o i j w t) (t1 : BPE.Tile n s ∅ A) (t2 : BPE.Tile n s A B)
+  (t3 : BPE.Tile n s (A ∪ B) C) (t4 : BPE.Tile n s (A ∪ B ∪ C) F) :
+  9 * (Finset.card A + Finset.card B + Finset.card C + Finset.card F) ≤
+    16 * (Finset.card G + Finset.card H + Finset.card J + Finset.card K)
+'BPE.Four.triple_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+BPE.Four.threeDistinct {A B C F G H J K : BPE.Cuts} {n x y z q Z u v o i j : ℕ} {s : ℕ → ℕ} {w t : BPE.Row}
+  (tr : BPE.Four.Trace n s G H J K x y z z q Z u v o i j w t) (ne : x ≠ y) (ext : BPE.Four.Away x y z q)
+  (t1 : BPE.Tile n s ∅ A) (t2 : BPE.Tile n s A B) (t3 : BPE.Tile n s (A ∪ B) C) (t4 : BPE.Tile n s (A ∪ B ∪ C) F) :
+  9 * (Finset.card A + Finset.card B + Finset.card C + Finset.card F) ≤
+    16 * (Finset.card G + Finset.card H + Finset.card J + Finset.card K)
+'BPE.Four.threeDistinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+BPE.Four.distinctMirror {A B C F G H J K : BPE.Cuts} {n x y z q Z u v o i j : ℕ} {s : ℕ → ℕ} {w t : BPE.Row}
+  (tr : BPE.Four.Trace n s G H J K x y z q z Z u v o i j w t) (ne : x ≠ y) (ext : BPE.Four.Away x y z q)
+  (t1 : BPE.Tile n s ∅ A) (t2 : BPE.Tile n s A B) (t3 : BPE.Tile n s (A ∪ B) C) (t4 : BPE.Tile n s (A ∪ B ∪ C) F) :
+  9 * (Finset.card A + Finset.card B + Finset.card C + Finset.card F) ≤
+    16 * (Finset.card G + Finset.card H + Finset.card J + Finset.card K)
+'BPE.Four.distinctMirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+BPE.Four.repeat_required {A B C F G H J K : BPE.Cuts} {n x y z q Z u v o i j : ℕ} {s : ℕ → ℕ} {w t : BPE.Row} {p : ℕ}
+  (tr : BPE.Four.Trace n s G H J K x y z p q Z u v o i j w t) (t1 : BPE.Tile n s ∅ A) (t2 : BPE.Tile n s A B)
+  (t3 : BPE.Tile n s (A ∪ B) C) (t4 : BPE.Tile n s (A ∪ B ∪ C) F)
+  (fail :
+    16 * (Finset.card G + Finset.card H + Finset.card J + Finset.card K) <
+      9 * (Finset.card A + Finset.card B + Finset.card C + Finset.card F)) :
+  BPE.Four.RepeatedAdjacent x y z p q
+'BPE.Four.repeat_required' depends on axioms: [propext, Classical.choice, Quot.sound]
+BPE.Four.outside_repeats {A B C F G H J K : BPE.Cuts} {n x y z q Z u v o i j : ℕ} {s : ℕ → ℕ} {w t : BPE.Row} {p : ℕ}
+  (tr : BPE.Four.Trace n s G H J K x y z p q Z u v o i j w t) (no : ¬BPE.Four.RepeatedAdjacent x y z p q)
+  (t1 : BPE.Tile n s ∅ A) (t2 : BPE.Tile n s A B) (t3 : BPE.Tile n s (A ∪ B) C) (t4 : BPE.Tile n s (A ∪ B ∪ C) F) :
+  9 * (Finset.card A + Finset.card B + Finset.card C + Finset.card F) ≤
+    16 * (Finset.card G + Finset.card H + Finset.card J + Finset.card K)
+'BPE.Four.outside_repeats' depends on axioms: [propext, Classical.choice, Quot.sound]
+def BPE.Four.Lead : ℕ → (ℕ → ℕ) → ℕ → ℕ → ℕ → BPE.Cuts → Prop :=
+fun n s x y b A => BPE.Color (BPE.input n s) A x y ∧ b < Finset.card A
+BPE.Four.selfExtension {A B C F G H J K : BPE.Cuts} {n x z q Z u v o i j : ℕ} {s : ℕ → ℕ} {w t : BPE.Row}
+  (tr : BPE.Four.Trace n s G H J K x x z z q Z u v o i j w t) (qx : q ≠ x) (qz : q ≠ z) (t1 : BPE.Tile n s ∅ A)
+  (t2 : BPE.Tile n s A B) (t3 : BPE.Tile n s (A ∪ B) C) (t4 : BPE.Tile n s (A ∪ B ∪ C) F) :
+  9 * (Finset.card A + Finset.card B + Finset.card C + Finset.card F) ≤
+    16 * (Finset.card G + Finset.card H + Finset.card J + Finset.card K)
+'BPE.Four.selfExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+BPE.Four.frontResult {A B C F G H J K : BPE.Cuts} {n x z q Z u v o i j : ℕ} {s : ℕ → ℕ} {w t : BPE.Row}
+  (tr : BPE.Four.Trace n s G H J K x x z q z Z u v o i j w t) (qx : q ≠ x) (qz : q ≠ z) (t1 : BPE.Tile n s ∅ A)
+  (t2 : BPE.Tile n s A B) (t3 : BPE.Tile n s (A ∪ B) C) (t4 : BPE.Tile n s (A ∪ B ∪ C) F) :
+  9 * (Finset.card A + Finset.card B + Finset.card C + Finset.card F) ≤
+    16 * (Finset.card G + Finset.card H + Finset.card J + Finset.card K)
+'BPE.Four.frontResult' depends on axioms: [propext, Classical.choice, Quot.sound]
+BPE.Four.repeatedFirst {A B C F G H J K : BPE.Cuts} {n x z q Z u v o i j : ℕ} {s : ℕ → ℕ} {w t : BPE.Row} {p : ℕ}
+  (tr : BPE.Four.Trace n s G H J K x x z p q Z u v o i j w t) (t1 : BPE.Tile n s ∅ A) (t2 : BPE.Tile n s A B)
+  (t3 : BPE.Tile n s (A ∪ B) C) (t4 : BPE.Tile n s (A ∪ B ∪ C) F) :
+  9 * (Finset.card A + Finset.card B + Finset.card C + Finset.card F) ≤
+    16 * (Finset.card G + Finset.card H + Finset.card J + Finset.card K)
+'BPE.Four.repeatedFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+BPE.Four.last_pattern {A B C F G H J K : BPE.Cuts} {n x y z q Z u v o i j : ℕ} {s : ℕ → ℕ} {w t : BPE.Row} {p : ℕ}
+  (tr : BPE.Four.Trace n s G H J K x y z p q Z u v o i j w t) (t1 : BPE.Tile n s ∅ A) (t2 : BPE.Tile n s A B)
+  (t3 : BPE.Tile n s (A ∪ B) C) (t4 : BPE.Tile n s (A ∪ B ∪ C) F)
+  (fail :
+    16 * (Finset.card G + Finset.card H + Finset.card J + Finset.card K) <
+      9 * (Finset.card A + Finset.card B + Finset.card C + Finset.card F)) :
+  x ≠ y ∧ (p = z ∧ q = y ∨ p = x ∧ q = z)
+'BPE.Four.last_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+BPE.Four.normalized_failure {A B C F G H J K : BPE.Cuts} {n x y z q Z u v o i j : ℕ} {s : ℕ → ℕ} {w t : BPE.Row} {p : ℕ}
+  (tr : BPE.Four.Trace n s G H J K x y z p q Z u v o i j w t) (t1 : BPE.Tile n s ∅ A) (t2 : BPE.Tile n s A B)
+  (t3 : BPE.Tile n s (A ∪ B) C) (t4 : BPE.Tile n s (A ∪ B ∪ C) F)
+  (fail :
+    16 * (Finset.card G + Finset.card H + Finset.card J + Finset.card K) <
+      9 * (Finset.card A + Finset.card B + Finset.card C + Finset.card F)) :
+  ∃ s' G H J K A B C F x y z Z u v o i j w t,
+    BPE.Four.Trace n s' G H J K x y z z y Z u v o i j w t ∧
+      x ≠ y ∧
+        BPE.Tile n s' ∅ A ∧
+          BPE.Tile n s' A B ∧
+            BPE.Tile n s' (A ∪ B) C ∧
+              BPE.Tile n s' (A ∪ B ∪ C) F ∧
+                16 * (Finset.card G + Finset.card H + Finset.card J + Finset.card K) <
+                  9 * (Finset.card A + Finset.card B + Finset.card C + Finset.card F)
+'BPE.Four.normalized_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+def BPE.Four.Guarantee : ℕ → ℕ → Prop :=
+fun num den =>
+  ∀ {n : ℕ} {s : ℕ → ℕ} {G H J K A B C F : BPE.Cuts} {x y z p q Z u v o i j : ℕ} {w t : BPE.Row},
+    BPE.Four.Trace n s G H J K x y z p q Z u v o i j w t →
+      BPE.Tile n s ∅ A →
+        BPE.Tile n s A B →
+          BPE.Tile n s (A ∪ B) C →
+            BPE.Tile n s (A ∪ B ∪ C) F →
+              num * (Finset.card A + Finset.card B + Finset.card C + Finset.card F) ≤
+                den * (Finset.card G + Finset.card H + Finset.card J + Finset.card K)
+BPE.Four.threeNormals {A B C F G H J K : BPE.Cuts} {n x y z Z u v o i j : ℕ} {s : ℕ → ℕ} {w t : BPE.Row}
+  (tr : BPE.Four.Trace n s G H J K x y z z y Z u v o i j w t) (ne : x ≠ y) (a : BPE.Four.Contest n s A B C F)
+  (bad : BPE.Four.Loss (Finset.card G) (Finset.card H) (Finset.card J) (Finset.card K) A B C F)
+  (b : BPE.Four.Normal n s x y B) (c : BPE.Four.Normal n s x y C) (f : BPE.Four.Normal n s x y F) : False
+'BPE.Four.threeNormals' depends on axioms: [propext, Classical.choice, Quot.sound]
+BPE.Four.hasBoth {A B C F G H J K : BPE.Cuts} {n x y z Z u v o i j : ℕ} {s : ℕ → ℕ} {w t : BPE.Row}
+  (tr : BPE.Four.Trace n s G H J K x y z z y Z u v o i j w t) (ne : x ≠ y) (a : BPE.Four.Contest n s A B C F)
+  (bad : BPE.Four.Loss (Finset.card G) (Finset.card H) (Finset.card J) (Finset.card K) A B C F)
+  (ca : BPE.Color (BPE.input n s) A x y) (rev : BPE.Color (BPE.input n s) B y x) (nc : BPE.Four.Normal n s x y C)
+  (nf : BPE.Four.Normal n s x y F) : False
+'BPE.Four.hasBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
+BPE.Four.finalPattern {A B C F G H J K : BPE.Cuts} {n x y z Z u v o i j : ℕ} {s : ℕ → ℕ} {w t : BPE.Row}
+  (tr : BPE.Four.Trace n s G H J K x y z z y Z u v o i j w t) (ne : x ≠ y) (t1 : BPE.Tile n s ∅ A)
+  (t2 : BPE.Tile n s A B) (t3 : BPE.Tile n s (A ∪ B) C) (t4 : BPE.Tile n s (A ∪ B ∪ C) F) :
+  9 * (Finset.card A + Finset.card B + Finset.card C + Finset.card F) ≤
+    16 * (Finset.card G + Finset.card H + Finset.card J + Finset.card K)
+'BPE.Four.finalPattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+BPE.Four.optimal_four {A B C F G H J K : BPE.Cuts} {n x y z q Z u v o i j : ℕ} {s : ℕ → ℕ} {w t : BPE.Row} {p : ℕ}
+  (tr : BPE.Four.Trace n s G H J K x y z p q Z u v o i j w t) (t1 : BPE.Tile n s ∅ A) (t2 : BPE.Tile n s A B)
+  (t3 : BPE.Tile n s (A ∪ B) C) (t4 : BPE.Tile n s (A ∪ B ∪ C) F) :
+  9 * (Finset.card A + Finset.card B + Finset.card C + Finset.card F) ≤
+    16 * (Finset.card G + Finset.card H + Finset.card J + Finset.card K)
+'BPE.Four.optimal_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+BPE.Four.Certificate.greedy :
+  BPE.Four.Trace 36 BPE.Four.Certificate.letters BPE.Four.Certificate.G BPE.Four.Certificate.H BPE.Four.Certificate.J
+    BPE.Four.Certificate.K 'a'.toNat 'a'.toNat 'X'.toNat 'b'.toNat 'b'.toNat 'Y'.toNat 'c'.toNat 'c'.toNat 'Z'.toNat
+    'a'.toNat 'b'.toNat BPE.Four.Certificate.w₂ BPE.Four.Certificate.w₃
+'BPE.Four.Certificate.greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+BPE.Four.Certificate.competitor :
+  BPE.Tile 36 BPE.Four.Certificate.letters ∅ BPE.Four.Certificate.A₁ ∧
+    BPE.Tile 36 BPE.Four.Certificate.letters BPE.Four.Certificate.A₁ BPE.Four.Certificate.A₂ ∧
+      BPE.Tile 36 BPE.Four.Certificate.letters (BPE.Four.Certificate.A₁ ∪ BPE.Four.Certificate.A₂)
+          BPE.Four.Certificate.A₃ ∧
+        BPE.Tile 36 BPE.Four.Certificate.letters
+          (BPE.Four.Certificate.A₁ ∪ BPE.Four.Certificate.A₂ ∪ BPE.Four.Certificate.A₃) BPE.Four.Certificate.A₄
+'BPE.Four.Certificate.competitor' depends on axioms: [propext, Classical.choice, Quot.sound]
+BPE.Four.Certificate.scores :
+  Finset.card BPE.Four.Certificate.G + Finset.card BPE.Four.Certificate.H + Finset.card BPE.Four.Certificate.J +
+        Finset.card BPE.Four.Certificate.K =
+      9 ∧
+    Finset.card BPE.Four.Certificate.A₁ + Finset.card BPE.Four.Certificate.A₂ + Finset.card BPE.Four.Certificate.A₃ +
+        Finset.card BPE.Four.Certificate.A₄ =
+      16
+'BPE.Four.Certificate.scores' depends on axioms: [propext, Quot.sound]
+BPE.Four.nine_sixteenths : BPE.Four.Guarantee 9 16
+'BPE.Four.nine_sixteenths' depends on axioms: [propext, Classical.choice, Quot.sound]
+BPE.Four.sharp_limit {num den : ℕ} (valid : BPE.Four.Guarantee num den) : 16 * num ≤ 9 * den
+'BPE.Four.sharp_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+BPE.Four.exact_four (num den : ℕ) : BPE.Four.Guarantee num den ↔ 16 * num ≤ 9 * den
+'BPE.Four.exact_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure BPE.Tile (n : ℕ) (s : ℕ → ℕ) (P A : BPE.Cuts) : Prop
+number of parameters: 4
+fields:
+  BPE.Tile.live : ∀ i ∈ A, i < n ∧ i ∉ P
+  BPE.Tile.spelling : ∃ l r u v,
+      (∀ i ∈ A,
+          l ≤ i ∧
+            i + r < n ∧
+              (∀ d ≤ l, s (i - d) = u d) ∧
+                (∀ d ≤ r, s (i + 1 + d) = v d) ∧
+                  (∀ (d : ℕ), 0 < d → d ≤ l → i - d ∈ P) ∧
+                    (∀ (d : ℕ), 0 < d → d ≤ r → i + d ∈ P) ∧ (l < i → i - l - 1 ∉ P) ∧ i + r + 1 ∉ P) ∧
+        ∀ i ∈ A, ∀ j ∈ A, i < j → i + 1 + r < j - l
+constructor:
+  BPE.Tile.mk {n : ℕ} {s : ℕ → ℕ} {P A : BPE.Cuts} (live : ∀ i ∈ A, i < n ∧ i ∉ P)
+    (spelling :
+      ∃ l r u v,
+        (∀ i ∈ A,
+            l ≤ i ∧
+              i + r < n ∧
+                (∀ d ≤ l, s (i - d) = u d) ∧
+                  (∀ d ≤ r, s (i + 1 + d) = v d) ∧
+                    (∀ (d : ℕ), 0 < d → d ≤ l → i - d ∈ P) ∧
+                      (∀ (d : ℕ), 0 < d → d ≤ r → i + d ∈ P) ∧ (l < i → i - l - 1 ∉ P) ∧ i + r + 1 ∉ P) ∧
+          ∀ i ∈ A, ∀ j ∈ A, i < j → i + 1 + r < j - l) :
+    BPE.Tile n s P A
+structure BPE.Choice (w : BPE.Row) (M : BPE.Cuts) (x y : ℕ) : Prop
+number of parameters: 4
+fields:
+  BPE.Choice.pair : BPE.Color w M x y
+  BPE.Choice.space : BPE.Spaced w M
+  BPE.Choice.best : BPE.Cap w (Finset.card M)
+constructor:
+  BPE.Choice.mk {w : BPE.Row} {M : BPE.Cuts} {x y : ℕ} (pair : BPE.Color w M x y) (space : BPE.Spaced w M)
+    (best : BPE.Cap w (Finset.card M)) : BPE.Choice w M x y
+structure BPE.Rewrite (w t : BPE.Row) (M : BPE.Cuts) (p q Z : ℕ) : Prop
+number of parameters: 6
+fields:
+  BPE.Rewrite.choice : BPE.Choice w M p q
+  BPE.Rewrite.coherent : ∀ (i j : ℕ), BPE.Neighbors w i j → w.R i = w.L j
+  BPE.Rewrite.live : ∀ (i : ℕ), t.live i ↔ w.live i ∧ i ∉ M
+  BPE.Rewrite.before : ∀ (i : ℕ),
+      t.live i → (∃ j ∈ M, BPE.Neighbors w j i) ∧ t.L i = Z ∨ (¬∃ j ∈ M, BPE.Neighbors w j i) ∧ t.L i = w.L i
+  BPE.Rewrite.after_ : ∀ (i : ℕ),
+      t.live i → (∃ j ∈ M, BPE.Neighbors w i j) ∧ t.R i = Z ∨ (¬∃ j ∈ M, BPE.Neighbors w i j) ∧ t.R i = w.R i
+constructor:
+  BPE.Rewrite.mk {w t : BPE.Row} {M : BPE.Cuts} {p q Z : ℕ} (choice : BPE.Choice w M p q)
+    (coherent : ∀ (i j : ℕ), BPE.Neighbors w i j → w.R i = w.L j) (live : ∀ (i : ℕ), t.live i ↔ w.live i ∧ i ∉ M)
+    (before :
+      ∀ (i : ℕ),
+        t.live i → (∃ j ∈ M, BPE.Neighbors w j i) ∧ t.L i = Z ∨ (¬∃ j ∈ M, BPE.Neighbors w j i) ∧ t.L i = w.L i)
+    (after_ :
+      ∀ (i : ℕ),
+        t.live i → (∃ j ∈ M, BPE.Neighbors w i j) ∧ t.R i = Z ∨ (¬∃ j ∈ M, BPE.Neighbors w i j) ∧ t.R i = w.R i) :
+    BPE.Rewrite w t M p q Z
+BPE.seven_twelfths {n x y z b c : ℕ} {s : ℕ → ℕ} {r A B C : BPE.Cuts} (g : BPE.Run n s r x y z b c)
+  (w : BPE.Plan n s A B C) : 7 * (Finset.card A + Finset.card B + Finset.card C) ≤ 12 * (Finset.card r + b + c)
+BPE.greedy_three {n : ℕ} {s : ℕ → ℕ} {A B C G H J : BPE.Cuts} {x y z p q Z u v : ℕ} {w : BPE.Row}
+  (first : BPE.Choice (BPE.input n s) G x y) (scan : ∀ i < n, s i = x → s (i + 1) = y → i ∈ G ∨ 0 < i ∧ i - 1 ∈ G)
+  (fresh : ∀ i ≤ n, s i ≠ z) (fx : x ≠ z) (fy : y ≠ z) (second : BPE.Rewrite (BPE.after n s G z) w H p q Z)
+  (third : BPE.Choice w J u v) (one : BPE.Tile n s ∅ A) (two : BPE.Tile n s A B) (three : BPE.Tile n s (A ∪ B) C) :
+  7 * (Finset.card A + Finset.card B + Finset.card C) ≤ 12 * (Finset.card G + Finset.card H + Finset.card J)
+BPE.Example.sharp :
+  BPE.Example.sample.length = 27 ∧
+    BPE.Example.run BPE.Example.sample [('a', 'b', 'C'), ('x', 'x', 'D'), ('b', 'a', 'E')] =
+        [(4, 4, true), (2, 2, true), (1, 1, true)] ∧
+      BPE.Example.run BPE.Example.sample [('b', 'a', 'C'), ('b', 'x', 'D'), ('x', 'a', 'E')] =
+        [(4, 4, true), (4, 4, true), (4, 4, true)]
+'BPE.seven_twelfths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BPE.greedy_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BPE.Example.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]

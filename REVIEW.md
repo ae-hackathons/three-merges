@@ -1,6 +1,14 @@
 # Research assessment
 
-## What problem did we find?
+## The four-round result
+
+Section 11 of [Baliga, Xie and Byju](https://arxiv.org/pdf/2611.08671v3#page=21) asks for the exact finite-budget ratios. Theorem 13 gives 15/32 at four. Our proof establishes 9/16, an improvement of 9.375 percentage points in the lower guarantee. A full-merge witness rules out a larger value. The unrestricted claim refers to pair choices and reuse within four rounds under replacement-count scoring.
+
+We checked targeted searches for four merges, 15/32, 35/68, 9/16, finite budgets and the [AFTD BPE results](https://rainwangphy.github.io/aftd-platform/d/bpe_full_merge/). We did not find an earlier matching proof in the sources checked. This does not establish priority. The project addresses an exact finite case of a question about a widely used algorithm. It does not improve the known asymptotic constant or establish an effect on model quality.
+
+The four-round lower bound and certificate use the same gap model in Lean. The three-round example is computed on lists. Section 16 of the paper describes the correspondence with ordinary runs. External review of that reduction remains valuable.
+
+## The original three-round question
 
 BPE is a widely used tokenization algorithm in NLP. [Sennrich, Haddow and Birch](https://aclanthology.org/P16-1162/) brought BPE to subword machine translation. [Kozma and Voderholzer](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESA.2026.80) study the approximation problem for compression utility. This project uses the number of tokens saved on the input. Ratios for the length remaining after compression have a different meaning.
 

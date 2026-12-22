@@ -1,48 +1,40 @@
 # Three Merges
 
-**A tie can cost five tokens.** On one 27-character input, two legal greedy BPE runs save 7 and 12 tokens. We prove the exact worst-case fraction for three rules is **7/12** when the score counts disjoint replacements.
+**How ties can cost seven tokens in four rounds of byte-pair encoding**
 
-[Interactive demo](https://ae-hackathons.github.io/three-merges/) · [Paper](https://ae-hackathons.github.io/three-merges/paper.pdf) · [Presentation](https://ae-hackathons.github.io/three-merges/talk.pdf) · [Lean theorem](ThreeMerges/Model.lean) · [Assessment](REVIEW.md)
+On the same 37 characters, two legal greedy runs save 9 and 16 tokens. Both choose a pair that maximizes the immediate saving at every step. We prove that **9/16 is the exact worst-case guarantee for four rounds**, extending our three-round result of **7/12**.
 
-[![Three Merges, how a tie can cost five tokens in byte-pair encoding](media/banner.png)](https://ae-hackathons.github.io/three-merges/)
+[Try both runs](https://ae-hackathons.github.io/three-merges/) · [23-page paper](paper.pdf) · [Slides](talk.pdf) · [Exact theorem](FourMerges/Exact.lean) · [Proof guide](PROOF.md) · [Assessment](REVIEW.md)
 
-## Try the example
+[![Three Merges, how ties can cost seven tokens in four rounds of byte-pair encoding](media/banner.png)](https://ae-hackathons.github.io/three-merges/)
 
-Open index.html locally in your browser. Select **Save 7**, then **Save 12**. Both paths merge a highest-scoring pair each round. Each digit is an ordinary, distinct symbol. Try changing a pair in the menus. Custom text uses 2 to 60 ASCII letters or digits. The demo reports an upper bound for custom inputs.
+## Try the two budgets
 
-    bxxabxxaxaba1bababxbx3xa4ba
+Open the [demo](https://ae-hackathons.github.io/three-merges/) or index.html. Switch between **Save 9** and **Save 16**. Change Rounds to 3 for the original example. Choose another tied pair in any round or enter 2–60 ASCII letters or digits. For custom inputs the demo gives an upper bound on the optimum.
 
-| Chosen pairs | Savings | Tokens left |
-|---|---:|---:|
-| ab, xx, ba | 4 + 2 + 1 | 20 |
-| ba, bx, xa | 4 + 4 + 4 | 15 |
+| Rounds | Original input | First path | Second path |
+|---|---|---|---|
+| 4 | abca0acba1abbaab2accaac3baabba4caacca | aa, bb, cc, ab save 4+2+2+1 | ab, ac, ba, ca save 4+4+4+4 |
+| 3 | bxxabxxaxaba1bababxbx3xa4ba | ab, xx, ba save 4+2+1 | ba, bx, xa save 4+4+4 |
 
-Every rule removes copies of the same original two-letter boundary. Those copies are disjoint. The largest original pack has size four, so no three rules can save more than twelve.
+Each digit is one symbol. The best initial score is four for both examples. Every use of a rule removes one original gap. Its copies have identical letters on either side of that gap and are disjoint. Therefore a single rule saves at most four here, even when joining longer tokens. The second path in each row attains the optimum.
 
-## Why this is a proof
+## What the proof establishes
 
-[Section 11 of Baliga, Xie and Byju](https://arxiv.org/pdf/2611.08671v3#page=21) asks for the exact ratio. Their [previous upper bound](https://arxiv.org/pdf/2611.08671v2#page=37) supplies the ideas behind the example. [AFTD](https://rainwangphy.github.io/aftd-platform/d/bpe_worst_case_ratio_three_upper_bound/) also verified the upper bound in Lean. Our contribution is the matching lower bound for arbitrary inputs. If the greedy gains are a, b, c, the best competing saving U satisfies
+The score counts actual disjoint replacements in the training string. A rule merges a pair into a fresh token. Greedy scans left to right and can break ties arbitrarily. A competitor can plan ahead and skip occurrences. For any finite alphabet, any input length and arbitrary reuse of merged tokens, with positive optimal saving, the minimum greedy share is 7/12 for three rounds and 9/16 for four. The same values hold against full merges.
 
-    U ≤ 3a
-    U ≤ a + 2 min(2b, b + 2c)
-    7U ≤ 12(a + b + c)
+[Baliga, Xie and Byju, Section 11](https://arxiv.org/pdf/2611.08671v3#page=21) ask for exact finite-budget values. Their general lower bounds give 13/27 and 15/32. The [earlier three-step construction](https://arxiv.org/pdf/2611.08671v2#page=37) gives the three-round upper bound. We supply the matching lower bound for three and both directions for four.
 
-The proof follows gaps through merges. Outside a pair and its reverse, only one endpoint can change. This gives two possible types sharing one side. At most one is exceptional at the next step. The proof counts the exceptional cases together. See the [six-page paper](paper.pdf) and its [LaTeX source](paper/three-merges.tex).
+The main difficulty is counting gaps on both sides of a newly formed token. If the competitor removes two adjacent gaps, the later rule has to repeat the same triple of letters in every copy. The proof uses this constraint to prevent counting one greedy replacement twice. See the [paper](paper.pdf), [LaTeX source](paper/three-merges.tex) and [case-by-case guide](PROOF.md).
 
-## Formalization
+## Lean and reproducibility
 
-- [Core](ThreeMerges/Core.lean) proves the two-type bound. [First](ThreeMerges/First.lean) tracks the first greedy scan and alternating triples.
-- [Charge](ThreeMerges/Charge.lean) controls the exceptional cuts. [Rounds](ThreeMerges/Rounds.lean) handles longer operands and partial plans.
-- [Bound](ThreeMerges/Bound.lean) proves the combined inequalities. [Model](ThreeMerges/Model.lean) derives the local assumptions from spelled-out operands and greedy steps. The main theorem is BPE.greedy_three.
-- [Witness](ThreeMerges/Witness.lean) checks both concrete greedy traces by kernel reduction in BPE.Example.sharp.
-- [Build instructions](CHECKING.md), [Lean archive](lean-proof.zip), [verification](verification.txt), [kernel report](verification/replay.txt).
+- [Three-step bound](ThreeMerges/Model.lean) and [example](ThreeMerges/Witness.lean).
+- [Four-step trace](FourMerges/Model.lean), [reduction](FourMerges/LastPattern.lean), [universal bound](FourMerges/Optimal.lean), [attaining certificate](FourMerges/Certificate.lean) and [exact theorem](FourMerges/Exact.lean).
+- [Build instructions](CHECKING.md) · [Lean archive](lean-proof.zip) · [Build log](verification.txt) · [Kernel replay](verification/replay.txt) · [Exploratory tests](experiments/README.md).
 
-The result concerns the first three replacement-count merges. The [research assessment](REVIEW.md) explains the distinction between this model and overlapping counts. Publication priority and model correspondence merit independent review.
+The separate local replay accepted 529 theorem declarations across 110 modules. Lean verifies the bounds in original-gap coordinates. Section 16 explains the mathematical reduction from ordinary string runs. An external tokenizer implementation has not been formally verified. The results concern replacement counts and training-text compression. Overlapping pair counts, larger budgets and downstream model quality require separate analysis.
 
-## Presentation and release materials
-
-[Editable presentation](talk.pptx) · [Speaker notes](TALK.md) · [Title, description and images](SUBMISSION.md)
-
-The project is a static site with relative links. Serve the root directory directly. No server is needed for local use.
+[Editable presentation](talk.pptx) · [Speaker notes](TALK.md) · [Entry and media](SUBMISSION.md)
 
 Tiago de Gaspari · AI-assisted research draft · December 2026

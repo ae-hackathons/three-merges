@@ -1,0 +1,13 @@
+import FourMerges.Four
+import FourMerges.Reverse
+import FourMerges.Double
+import FourMerges.Turn
+import FourMerges.Reduction
+import FourMerges.Original
+import FourMerges.StockCost
+import FourMerges.Mixed
+import FourMerges.Prefix
+import FourMerges.Universal
+import FourMerges.Patterns
+import FourMerges.LastPattern
+import FourMerges.Exact

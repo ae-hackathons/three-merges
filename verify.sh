@@ -2,5 +2,5 @@
 set -eu
 cd "$(dirname "$0")"
 lean --version
-lake build ThreeMerges
+lake build FourMerges
 lake env lean -DwarningAsError=true Audit.lean
