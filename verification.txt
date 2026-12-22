@@ -1,0 +1,85 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+⚠ [700/708] Built ThreeMerges.Core (1.5s)
+warning: ThreeMerges/Core.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ThreeMerges/Core.lean: imports `Mathlib.Data.Finset.Image` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ThreeMerges/Core.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ThreeMerges/Core.lean: imports `Mathlib.Tactic.Push` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [701/708] Built ThreeMerges.First (1.5s)
+✔ [702/708] Built ThreeMerges.Charge (1.5s)
+✔ [703/708] Built ThreeMerges.Rounds (1.7s)
+✔ [704/708] Built ThreeMerges.Bound (1.8s)
+✔ [705/708] Built ThreeMerges.Model (1.6s)
+✔ [706/708] Built ThreeMerges.Witness (1.6s)
+✔ [707/708] Built ThreeMerges (1.3s)
+Build completed successfully (708 jobs).
+structure BPE.Tile (n : ℕ) (s : ℕ → ℕ) (P A : BPE.Cuts) : Prop
+number of parameters: 4
+fields:
+  BPE.Tile.live : ∀ i ∈ A, i < n ∧ i ∉ P
+  BPE.Tile.spelling : ∃ l r u v,
+      (∀ i ∈ A,
+          l ≤ i ∧
+            i + r < n ∧
+              (∀ d ≤ l, s (i - d) = u d) ∧
+                (∀ d ≤ r, s (i + 1 + d) = v d) ∧
+                  (∀ (d : ℕ), 0 < d → d ≤ l → i - d ∈ P) ∧
+                    (∀ (d : ℕ), 0 < d → d ≤ r → i + d ∈ P) ∧ (l < i → i - l - 1 ∉ P) ∧ i + r + 1 ∉ P) ∧
+        ∀ i ∈ A, ∀ j ∈ A, i < j → i + 1 + r < j - l
+constructor:
+  BPE.Tile.mk {n : ℕ} {s : ℕ → ℕ} {P A : BPE.Cuts} (live : ∀ i ∈ A, i < n ∧ i ∉ P)
+    (spelling :
+      ∃ l r u v,
+        (∀ i ∈ A,
+            l ≤ i ∧
+              i + r < n ∧
+                (∀ d ≤ l, s (i - d) = u d) ∧
+                  (∀ d ≤ r, s (i + 1 + d) = v d) ∧
+                    (∀ (d : ℕ), 0 < d → d ≤ l → i - d ∈ P) ∧
+                      (∀ (d : ℕ), 0 < d → d ≤ r → i + d ∈ P) ∧ (l < i → i - l - 1 ∉ P) ∧ i + r + 1 ∉ P) ∧
+          ∀ i ∈ A, ∀ j ∈ A, i < j → i + 1 + r < j - l) :
+    BPE.Tile n s P A
+structure BPE.Choice (w : BPE.Row) (M : BPE.Cuts) (x y : ℕ) : Prop
+number of parameters: 4
+fields:
+  BPE.Choice.pair : BPE.Color w M x y
+  BPE.Choice.space : BPE.Spaced w M
+  BPE.Choice.best : BPE.Cap w (Finset.card M)
+constructor:
+  BPE.Choice.mk {w : BPE.Row} {M : BPE.Cuts} {x y : ℕ} (pair : BPE.Color w M x y) (space : BPE.Spaced w M)
+    (best : BPE.Cap w (Finset.card M)) : BPE.Choice w M x y
+structure BPE.Rewrite (w t : BPE.Row) (M : BPE.Cuts) (p q Z : ℕ) : Prop
+number of parameters: 6
+fields:
+  BPE.Rewrite.choice : BPE.Choice w M p q
+  BPE.Rewrite.coherent : ∀ (i j : ℕ), BPE.Neighbors w i j → w.R i = w.L j
+  BPE.Rewrite.live : ∀ (i : ℕ), t.live i ↔ w.live i ∧ i ∉ M
+  BPE.Rewrite.before : ∀ (i : ℕ),
+      t.live i → (∃ j ∈ M, BPE.Neighbors w j i) ∧ t.L i = Z ∨ (¬∃ j ∈ M, BPE.Neighbors w j i) ∧ t.L i = w.L i
+  BPE.Rewrite.after_ : ∀ (i : ℕ),
+      t.live i → (∃ j ∈ M, BPE.Neighbors w i j) ∧ t.R i = Z ∨ (¬∃ j ∈ M, BPE.Neighbors w i j) ∧ t.R i = w.R i
+constructor:
+  BPE.Rewrite.mk {w t : BPE.Row} {M : BPE.Cuts} {p q Z : ℕ} (choice : BPE.Choice w M p q)
+    (coherent : ∀ (i j : ℕ), BPE.Neighbors w i j → w.R i = w.L j) (live : ∀ (i : ℕ), t.live i ↔ w.live i ∧ i ∉ M)
+    (before :
+      ∀ (i : ℕ),
+        t.live i → (∃ j ∈ M, BPE.Neighbors w j i) ∧ t.L i = Z ∨ (¬∃ j ∈ M, BPE.Neighbors w j i) ∧ t.L i = w.L i)
+    (after_ :
+      ∀ (i : ℕ),
+        t.live i → (∃ j ∈ M, BPE.Neighbors w i j) ∧ t.R i = Z ∨ (¬∃ j ∈ M, BPE.Neighbors w i j) ∧ t.R i = w.R i) :
+    BPE.Rewrite w t M p q Z
+BPE.seven_twelfths {n x y z b c : ℕ} {s : ℕ → ℕ} {r A B C : BPE.Cuts} (g : BPE.Run n s r x y z b c)
+  (w : BPE.Plan n s A B C) : 7 * (Finset.card A + Finset.card B + Finset.card C) ≤ 12 * (Finset.card r + b + c)
+BPE.greedy_three {n : ℕ} {s : ℕ → ℕ} {A B C G H J : BPE.Cuts} {x y z p q Z u v : ℕ} {w : BPE.Row}
+  (first : BPE.Choice (BPE.input n s) G x y) (scan : ∀ i < n, s i = x → s (i + 1) = y → i ∈ G ∨ 0 < i ∧ i - 1 ∈ G)
+  (fresh : ∀ i ≤ n, s i ≠ z) (fx : x ≠ z) (fy : y ≠ z) (second : BPE.Rewrite (BPE.after n s G z) w H p q Z)
+  (third : BPE.Choice w J u v) (one : BPE.Tile n s ∅ A) (two : BPE.Tile n s A B) (three : BPE.Tile n s (A ∪ B) C) :
+  7 * (Finset.card A + Finset.card B + Finset.card C) ≤ 12 * (Finset.card G + Finset.card H + Finset.card J)
+BPE.Example.sharp :
+  BPE.Example.sample.length = 27 ∧
+    BPE.Example.run BPE.Example.sample [('a', 'b', 'C'), ('x', 'x', 'D'), ('b', 'a', 'E')] =
+        [(4, 4, true), (2, 2, true), (1, 1, true)] ∧
+      BPE.Example.run BPE.Example.sample [('b', 'a', 'C'), ('b', 'x', 'D'), ('x', 'a', 'E')] =
+        [(4, 4, true), (4, 4, true), (4, 4, true)]
+'BPE.seven_twelfths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BPE.greedy_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BPE.Example.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]

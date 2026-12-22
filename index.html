@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three Merges · How a tie can cost five tokens</title>
+<meta name="description" content="Test two greedy BPE runs and follow the Lean proof of the sharp 7/12 guarantee for three merges.">
+<meta property="og:image" content="https://ae-hackathons.github.io/three-merges/media/banner.png"><meta property="og:url" content="https://ae-hackathons.github.io/three-merges/"><meta property="og:title" content="Three Merges · How a tie can cost five tokens">
+<link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script><script defer src="app.js"></script></head>
+<body>
+<header>
+<nav><a href="#" class="brand">Three Merges</a><a href="#try">Demo</a><a href="#proof">Proof</a><a href="talk.pdf">Slides</a><a href="paper.pdf">Paper</a></nav>
+<div class="hero"><div><small>Language model tokenization</small>
+<h1>A tie can cost<br>five tokens.</h1>
+<p>Two ways to break a tie. One saves 7 tokens, the other saves 12. We proved that after three greedy merges, this is the biggest possible loss as a fraction of the best saving.</p>
+<a class="cta" href="#try">Try both runs ↓</a></div>
+<img src="media/cover.png" alt="Two letter blocks showing the competing pairs ab and ba."></div></header>
+<main><section id="try"><small>Interactive proof example</small>
+<h2>Which pair would you merge?</h2>
+<p>Byte-pair encoding (BPE) joins neighboring tokens. Here, greedy picks the pair that saves the most tokens on this turn. Four different pairs tie at the start. Each digit is an ordinary symbol.</p>
+<div class="actions"><button id="seven">Save 7</button><button id="twelve">Save 12</button><button id="edit">Try my text</button></div>
+<form hidden id="custom"><label for="input">Enter 2 to 60 letters or digits</label> <input id="input" required pattern="[A-Za-z0-9]{2,60}" maxlength="60" value="banana"><button>Run</button></form>
+<div class="score" aria-live="polite"><strong id="big"></strong><span id="details"></span></div>
+<p id="hint">Each outlined block is one token. The colored pairs will merge. Choose any tied pair to change the next steps.</p>
+<div id="rounds"></div>
+<div id="math"><small>Check the guarantee</small><h3 id="ineq"></h3><p id="what"></p></div>
+</section>
+<section id="proof"><small>Why the guarantee holds</small>
+<h2>Follow the gaps between letters</h2>
+<p>Call the three greedy savings <b>a, b, c</b>. Let <b>U</b> be the saving of any competing plan. The competitor may choose a different pair each round and skip any occurrences it likes.</p>
+<h3>1. Each competing rule saves at most a.</h3>
+<p>Each replacement removes one original gap. All copies of a rule have the same letters beside that gap, even inside a longer token. They form disjoint pairs in the original text. Greedy’s first choice was at least as frequent.</p>
+<div class="formula">U ≤ 3a</div>
+<h3>2. Most gaps can change on only one side.</h3>
+<p>Suppose greedy joins <b>ab</b> into <b>C</b>. A gap between <b>x</b> and <b>a</b> stays between those letters or becomes a gap between <b>x</b> and <b>C</b>. These two kinds share the same left token. Each can occur at most <b>b</b> times in a disjoint set.</p>
+<p>On the next step, at most one kind can be the chosen pair or its reverse. The other splits into at most two kinds again, each worth at most <b>c</b>. That gives a limit for one competing rule.</p>
+<div class="formula">D = min(2b, b + 2c)</div>
+<h3>3. Count the exceptions together.</h3>
+<p>The chosen pair and its reverse require care. For different letters, a longer token lets us track a neighboring gap. For repeated letters, two competing rounds cannot remove four consecutive gaps. Grouping the remaining gaps lets us cover the total with the first saving and two allowances of size D.</p>
+<div class="formula">U ≤ a + 2D</div>
+<p>Take five copies of U ≤ 3a, three copies of U ≤ a + 4b, and six copies of U ≤ a + 2b + 4c. Adding gives 14U ≤ 24(a + b + c). The example reaches equality.</p>
+</section>
+<section><small>Verification</small><h2>What Lean checked</h2>
+<p>The general proof uses positions between letters. A separate computation verifies both greedy runs on the example. A local Lean kernel replay accepted 63 theorem declarations across eight modules.</p>
+<div class="links"><a href="paper.pdf">Read the proof</a><a href="talk.pdf">View slides</a><a href="lean-proof.zip">Lean project</a><a href="verification.txt">Build log</a><a href="verification/replay.txt">Kernel replay</a><a href="https://github.com/ae-hackathons/three-merges">GitHub</a><a href="https://github.com/ae-hackathons/three-merges/blob/main/REVIEW.md">Prior work</a></div>
+<h3>Which tokenizers does this cover?</h3>
+<p>We count actual replacements. The pair <b>xx</b> occurs twice in <b>xxx</b>, but a merge can replace it only once. Some trainers use the overlapping count of two. Our theorem concerns three rounds of replacement counting on training text. It gives no prediction of model quality or inference cost.</p>
+<p>Baliga, Xie and Byju <a href="https://arxiv.org/pdf/2611.08671v3#page=21">posed the exact question</a> and gave the <a href="https://arxiv.org/pdf/2611.08671v2#page=37">earlier upper bound</a>. <a href="https://rainwangphy.github.io/aftd-platform/d/bpe_worst_case_ratio_three_upper_bound/">AFTD checked the upper bound in Lean</a>. We prove the matching lower bound and adapt their example to a 27-character string.</p></section></main>
+<footer>Three Merges · Tiago de Gaspari · AI-assisted research draft</footer>
+</body></html>

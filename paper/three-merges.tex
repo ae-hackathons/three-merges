@@ -1,0 +1,163 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\definecolor{sea}{HTML}{00665F}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={The exact approximation ratio of greedy byte-pair encoding after three merges},pdfauthor={Tiago de Gaspari}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\opt}{\mathrm{OPT}}
+\newcommand{\pair}[2]{(#1,#2)}
+\newcommand{\lean}[1]{\textcolor{sea}{\texttt{#1}}}
+\newcommand{\source}[1]{\par\smallskip\noindent{\small\color{sea}Lean\quad\texttt{#1}}\par}
+\setlength\parskip{3pt}
+\setlength\parindent{1em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\large\color{sea} Three Merges \quad / \quad Research draft}\\[12pt]
+{\LARGE\bfseries The exact approximation ratio of greedy\\[3pt]byte-pair encoding after three merges}\\[12pt]
+Tiago de Gaspari \qquad 22 December 2026\\[5pt]\small\href{https://github.com/ae-hackathons/three-merges}{Lean source and verification}\quad / \quad\href{https://ae-hackathons.github.io/three-merges/}{Interactive example}
+\end{center}
+\begin{abstract}
+We prove that three greedy byte-pair merges save at least $7/12$ of the maximum number of tokens that any three partial merges can save. The score of a pair is the number of disjoint replacements it permits. Baliga, Xie and Byju gave the upper bound $7/12$ and asked for the exact value. Our lower bound tracks the original boundaries used by each competing rule. After one greedy step most such boundaries fall into at most two classes that share a token on the same side. The second greedy step can be exceptional for at most one class. We give a 27-symbol input attaining equality under legal ties. A Lean formalization checks the bound in original boundary coordinates and evaluates both runs separately.
+\end{abstract}
+\section{Question and answer}
+A tokenizer can learn a vocabulary by joining adjacent tokens. Each replacement saves one token on the training text. Choosing the pair that saves the most now can remove opportunities in later steps. The finite-budget question asks how much of the best total saving this local policy protects.
+
+The use of BPE for subword units is well established \cite{sennrich}. We use the compression objective of \cite{kv,baliga}. Section 11 of \cite{baliga} records the interval $13/27\leq\rho_3\leq 7/12$ and leaves the exact value open. The upper endpoint comes from a family of examples in \cite[Proposition 23]{old}. The AFTD project also formalized this upper bound in Lean \cite{aftd}. We supply the converse.
+\begin{theorem}\label{main}
+Let $a,b,c$ be the three successive greedy savings on a finite string. If a three-rule partial plan saves $U$ tokens, then
+\[
+ U\leq 3a,\qquad U\leq a+2\min\{2b,b+2c\},\qquad
+ 7U\leq 12(a+b+c).
+\]
+The worst ratio of greedy saving to positive optimal saving equals $7/12$ for both partial and full comparators, allowing any legal tie choices.
+\end{theorem}
+A rule names an ordered pair of current token types and gives the merged token a fresh name. Greedy scans left to right, replacing disjoint copies of a maximizing pair. This scan is maximum for each pair. Unequal tokens cannot overlap themselves, and a run of $m$ identical tokens yields $\lfloor m/2\rfloor$ replacements. A partial rule can select any disjoint subset. We allow empty steps for exhausted inputs. All savings refer to the training string.
+
+\newpage
+\section{How a boundary survives}
+A \emph{cut} is a gap between original letters. Surviving cuts are precisely the boundaries between current tokens. Its \emph{type} is the ordered pair of those tokens. A pack of one type is a set of its occurrences with disjoint token pairs. Equivalently, every two selected cuts have another surviving cut strictly between them. At each greedy stage the largest pack size is exactly that stage's saving.
+
+Write $xy$ for the first greedy pair and $Z$ for its result. Call a type exceptional for a step if it is the chosen pair or its reverse. This definition allows $x=y$. The following observation applies at any stage.
+\begin{lemma}[One step]\label{one}
+A pack of a nonexceptional type survives. Its cuts split into at most two packs of distinct types sharing a left token or sharing a right token.
+\end{lemma}
+\begin{proof}
+Let the chosen pair be $pq$ and let the pack have type $uv$. No selected cut disappears since $uv\ne pq$. The left token can change only if $u=q$, and the right only if $v=p$. Both conditions would give $uv=qp$. Thus one side is fixed throughout the pack and the other either stays put or takes the new name.
+
+Two cuts in the pack cannot become adjacent. Otherwise all intervening surviving cuts disappeared in one step. Disjointness of the replacements permits only one such cut, joining the right token of the first occurrence to the left token of the second. That requires $vu=pq$, again excluded.
+\end{proof}
+Put $D=\min(2b,b+2c)$. We use a slightly stronger statement than we need for Lemma~\ref{one}, since packs of \emph{different} types may overlap.
+\begin{lemma}[Two types]\label{fork}
+Immediately after the first greedy step, consider two distinct types sharing the same left token or the same right token. One pack of each has total size at most $D$. The same conclusion holds for one pack.
+\end{lemma}
+\begin{proof}
+Each pack has size at most $b$. At most one type can be exceptional for the second greedy step. Indeed a pair and its distinct reverse differ in both coordinates. Apply Lemma~\ref{one} to a nonexceptional type. Its two resulting packs each have size at most $c$. Combining the two estimates proves the claim. A lone pack has size at most $b\le D$.
+\end{proof}
+\source{Core.split\_pair, Core.twin\_bound, Core.good \ \ (module names before the dot)}
+We recall the initial cap \cite[Lemma 3]{baliga}. Every occurrence of one competing rule spans the same original word and has the same junction within that word. The occurrences are disjoint. Their junctions therefore form an original pack, including when both operands are compound. Each rule saves at most $a$, giving $U\le 3a$. If its original junction type is neither $xy$ nor $yx$, the two lemmas already bound that rule by $D$.
+
+\newpage
+\section{The exceptional rules}
+Call a competing rule \emph{large} if it saves more than $D$. All its junctions have type $xy$ or $yx$ in the original letters. We now control these rules together.
+
+\begin{lemma}\label{compound}
+If $x\ne y$, every large rule joins two original single letters.
+\end{lemma}
+\begin{proof}
+Suppose a rule joins tokens with total length at least three. Next to its junction choose a neighboring cut inside a compound operand, on the same side in every copy. If this new cut has nonexceptional type, shift every junction to it. These cuts still form a pack of the same cardinality, so Lemmas~\ref{one} and \ref{fork} bound the rule by $D$.
+
+Otherwise the two consecutive types must alternate. Each copy contains $xyx$ or each contains $yxy$. Every $xy$ is replaced because $x\ne y$. In $xyx$ the surviving $yx$ cut becomes $Zx$ or $ZZ$. In $yxy$ it becomes $yZ$ or $ZZ$. The tracked cuts were at least three positions apart, so at least one of the intervening cuts survives. Lemma~\ref{fork} applies again.
+\end{proof}
+\source{First.triple, Rounds.left\_case, Rounds.right\_case, Rounds.classify}
+
+Let $S$ be the union of the original junctions of the large rules and $R$ the cuts erased by the first greedy step. Each cut is erased at most once by a plan. Thus $|S|$ is the total saving of the large rules. For each $i\in R$, pay for $i$ if $i\in S$. Otherwise pay for $i+1$ if $i+1\in S$. This pays for at most $a$ cuts. Denote the remaining cuts of $S$ by $E$. They survive the first greedy step.
+\begin{lemma}\label{distinct}
+If $x\ne y$, then $|E|\le D$.
+\end{lemma}
+\begin{proof}
+All the junctions in $S$ join two single letters by Lemma~\ref{compound}. They are disjoint even across rules, since a consumed letter never becomes single again. All unpaid cuts have type $yx$ originally. If the cut immediately to the left had been erased by greedy, it could not itself belong to $S$ and would have paid for this cut. The left token remains $y$. The right is either $x$ or $Z$. Between any two unpaid cuts the cut immediately preceding the later one survives. Thus the two types $yx,yZ$ each form a pack, and Lemma~\ref{fork} applies.
+\end{proof}
+\source{Charge.pay, Charge.charge, Bound.join\_thin}
+For repeated letters $x=y$, the same payment argument has a different effect. Every surviving $xx$ cut has an erased cut immediately before it because the scan starts on the left. For an unpaid cut, that predecessor must itself belong to $S$.
+
+\newpage
+\begin{lemma}\label{same}
+If $x=y$ and exactly two rules are large then $|E|\le D$. If all three are large then $|E|\le 2D$.
+\end{lemma}
+\begin{proof}
+Each unpaid cut $i$ now has type $Zx$ or $ZZ$. It comes with the selected original cut $i-1\in R\cap S$. Distinct unpaid cuts are at least two positions apart since those predecessors are disjoint greedy replacements.
+
+No two partial rules together can erase four consecutive cuts. Each rule's own cuts are nonadjacent in the original string. Covering four would force the two rules to alternate. The two junctions of the later rule would then be adjacent in its current tokenization because the earlier rule already erased the intervening cut. This violates disjointness.
+
+With two large rules, unpaid cuts $i$ and $i+2$ would force $i-1,i,i+1,i+2$ all to belong to $S$, which we just excluded. The unpaid cuts are therefore at least three apart. An intervening cut survives, and Lemma~\ref{fork} gives $D$.
+
+With three large rules, group unpaid cuts by residues $\{0,1\}$ and $\{2,3\}$ modulo four. Within either group, difference two is impossible and difference one was already excluded. Hence each group contributes at most $D$.
+\end{proof}
+\source{Bound.two\_short, Charge.charge, Charge.all\_self}
+\begin{proof}[Proof of the lower bound in Theorem~\ref{main}]
+With at most one large rule, one rule contributes at most $a$ and the other two contribute at most $D$ each. With two large rules, their combined contribution is at most $a+D$ by the payment argument and Lemmas~\ref{distinct} and \ref{same}. The remaining rule contributes at most $D$. With three large rules the same lemmas give at most $a+2D$ in total.
+
+The three bounds are
+\[
+ U\le 3a,\qquad U\le a+4b,\qquad U\le a+2b+4c.
+\]
+Take weights $1,1,2$ on these bounds. This yields $4U\le 6a+8b+8c$. Multiply this inequality by three and add two copies of $U\le 3a$. We obtain
+\[
+ 14U\le 24a+24b+24c.
+\]
+Dividing by two gives the claimed guarantee.
+\end{proof}
+\source{Bound.cases\_bound, Bound.seven\_twelfths, Model.greedy\_three}
+
+\newpage
+\section{Equality on a single string}
+We adapted the blocks in \cite[Appendix G]{old}, removing the two tie breakers and some separators. The three digits below are ordinary distinct symbols. There are 27 initial tokens.
+\begin{center}\large\texttt{bxxabxxaxaba1bababxbx3xa4ba}\end{center}
+The following runs each use $C,D,E$ as fresh tokens in order. The maximum column gives the largest disjoint replacement count before each step.
+\begin{center}
+\begin{tabular}{@{}clrl@{}}
+Run & Pair & Maximum & Text after replacement\\ \hline
+I & \texttt{ab} & 4 & \texttt{bxxCxxaxCa1bCCxbx3xa4ba}\\
+ & \texttt{xx} & 2 & \texttt{bDCDaxCa1bCCxbx3xa4ba}\\
+ & \texttt{ba} & 1 & \texttt{bDCDaxCa1bCCxbx3xa4E}\\[3pt]
+II & \texttt{ba} & 4 & \texttt{bxxabxxaxaC1CCbxbx3xa4C}\\
+ & \texttt{bx} & 4 & \texttt{DxaDxaxaC1CCDD3xa4C}\\
+ & \texttt{xa} & 4 & \texttt{DEDEEC1CCDD3E4C}
+\end{tabular}
+\end{center}
+Both runs attain every displayed maximum. The second saves 12, the largest possible by $U\le3a$. The first saves 7. This proves sharpness for full merges and hence for partial merges. The earlier family \cite{old} also forces the limit regardless of tie breaking. Our finite string illustrates the role of ties. We make no claim that it is shortest.
+
+\section{Formalization and scope}
+In \lean{ThreeMerges/Model.lean}, \lean{greedy\_three} quantifies over an arbitrary string with $n+1$ symbols and finite sets of its original cuts. A row records the live cuts and their incident names. \lean{Choice} requires a disjoint pack of maximum size. The first scan has left priority. \lean{Rewrite} changes names next to the second pack. The theorem allows any maximizing disjoint choices at the last two stages.
+
+The comparator \lean{Tile} records lengths and spellings around each junction. The interiors of the operands have gone, their outer boundaries survive, and selected intervals do not intersect. Every partial rule satisfies these conditions because a token has one spelling. Allowing distinct token names with identical spellings only enlarges the comparator. The standard string interpretation of this coordinate model is the argument here. The development does not formalize a compiler from a tokenizer implementation. The separate executable \lean{Example.sharp} computes both traces and their legal maxima by kernel reduction.
+
+This theorem concerns three training rules. An overlap counter may score \texttt{xx} twice in \texttt{xxx} although a scan saves only one token. That policy, larger budgets, held-out text, and downstream model quality lie outside the claim.
+
+\newpage
+\section{Reproducing the checks}
+The companion package pins Lean and Mathlib to version 4.35.0. Run \lean{lake exe cache get} followed by \lean{./verify.sh}. The latter builds the project and prints definitions, theorem types and axiom dependencies. A second local kernel replay checked 63 theorem declarations in eight project modules with no rejections. Some declarations are auxiliary facts generated during elaboration.
+
+An independent Python check enumerated all words of lengths two through eleven over two symbols and lengths two through eight over three. It branched on ties for greedy and compared against all nonempty disjoint subsets for each competing pair, using a maximum pack on the last step. The 13,929 words produced 486,855 greedy paths. All passed the two bounds and the final ratio. The smallest ratio observed in these tests was $2/3$, so these tests alone would have missed the sharp example.
+
+\paragraph{Attribution and status.}
+Baliga, Xie and Byju posed the question and gave the upper bound. Our contribution is the estimate $U\le a+2\min(2b,b+2c)$ and the resulting matching lower bound. AI assistance contributed to literature search, proof development, Lean formalization, testing and writing. This is a research draft. The formal checks establish claims in the given definitions. Independent review of the model correspondence and of priority remains appropriate.
+
+\begin{thebibliography}{9}
+\bibitem{sennrich} R. Sennrich, B. Haddow and A. Birch.
+\href{https://aclanthology.org/P16-1162/}{Neural Machine Translation of Rare Words with Subword Units}. ACL, 2016, pp.~1715--1725.
+\bibitem{kv} L. Kozma and J. Voderholzer.
+\href{https://doi.org/10.4230/LIPIcs.ESA.2026.80}{Theoretical Analysis of Byte-Pair Encoding}. ESA, 2026, Article 80.
+\bibitem{old} K. Baliga, A. Xie and A. Byju.
+\href{https://arxiv.org/pdf/2611.08671v2}{Greedy Byte-Pair Encoding Achieves 0.391 of the Optimum, Past the One-Third Barrier for Packing-Based Analyses}. arXiv:2611.08671v2, 2026, Proposition 23 and Appendix G.
+\bibitem{baliga} K. Baliga, A. Xie and A. Byju.
+\href{https://arxiv.org/pdf/2611.08671v3}{Greedy BPE with Replacement Counts Achieves the Tight Approximation Ratio $(1-e^{-2})/2$}. arXiv:2611.08671v3, 2026, Sections 3, 9 and 11.
+\bibitem{aftd} AFTD, Auto-Formalizing Theoretical Domains.
+\href{https://rainwangphy.github.io/aftd-platform/d/bpe_worst_case_ratio_three_upper_bound/}{Three-merge worst-case ratio upper bound}. Lean formalization, verified 16 December 2026.
+\end{thebibliography}
+\end{document}
